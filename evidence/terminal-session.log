@@ -1,0 +1,1693 @@
+Script started on 2026-12-05 17:31:03+02:00 [TERM="xterm-256color" TTY="/dev/pts/7" COLUMNS="144" LINES="32"]
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mpwd[27mpwd
+[?2004l/home/promesse/agriconnect
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mid[27mid
+[?2004luid=1000(promesse) gid=1000(promesse) groups=1000(promesse),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),106(docker)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mhostname[27mhostname
+[?2004lDESKTOP-6F79AK4
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mdate -Is[27mdate -Is
+[?2004l2026-12-05T17:31:25+02:00
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7muname -a[27muname -a
+[?2004lLinux DESKTOP-6F79AK4 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip -brief address[27mip -brief address
+[?2004l[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;35m10.255.255.254[0m/32 [1;94m::1[0m/128 
+[1;36meth0             [0m[1;32mUP             [0m[1;35m172.20.149.160[0m/20 [1;94mfe80::215:5dff:fea9:6bde[0m/64 
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip route[27mip route
+[?2004ldefault via [1;35m172.20.144.1 [0mdev [1;36meth0 [0mproto kernel onlink 
+[1;35m172.20.144.0/20 [0mdev [1;36meth0 [0mproto kernel scope link src [1;35m172.20.149.160 [0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mfind . -maxdepth 2 -type f \[27m
+[7m  -not -path './.venv/*' \[27m
+[7m  -not -path './instance/*' | sort[27m[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ find . -maxdepth 2 -type f \
+  -not -path './.venv/*' \
+  -not -path './instance/*' | sort
+[?2004l./.dockerignore
+./.dockerignore:Zone.Identifier
+./.gitignore
+./.gitignore:Zone.Identifier
+./Dockerfile
+./Makefile
+./Makefile:Zone.Identifier
+./README.md
+./README.md:Zone.Identifier
+./__pycache__/app.cpython-315.pyc
+./app.py
+./deploy/agriconnect.service
+./deploy/agriconnect.service:Zone.Identifier
+./docs/evidence-commands.md
+./docs/evidence-commands.md:Zone.Identifier
+./docs/report.html
+./docs/report.html:Zone.Identifier
+./docs/report.md
+./docs/report.md:Zone.Identifier
+./evidence/.gitkeep
+./evidence/.gitkeep:Zone.Identifier
+./evidence/terminal-session.log
+./k8s/namespace.yaml
+./network/90-agriconnect-host-only.yaml.example
+./network/90-agriconnect-host-only.yaml.example:Zone.Identifier
+./network/README.md
+./network/README.md:Zone.Identifier
+./requirements.txt
+./requirements.txt:Zone.Identifier
+./scripts/linux-setup.sh
+./scripts/network-check.sh
+./scripts/network-check.sh:Zone.Identifier
+./scripts/perf-smoke.py
+./scripts/perf-smoke.py:Zone.Identifier
+./scripts/render-report.py
+./scripts/render-report.py:Zone.Identifier
+./scripts/run-local.ps1
+./scripts/run-local.sh
+./scripts/stop-local.sh
+./scripts/stop-local.sh:Zone.Identifier
+./static/favicon.svg
+./static/styles.css
+./templates/account.html
+./templates/base.html
+./templates/index.html
+./templates/inventory.html
+./templates/login.html
+./templates/product_new.html
+./templates/register.html
+./templates/settings.html
+./tests/test_app.py
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msed -n '1,180p' README.md[27msed -n '1,180p' README.md
+[?2004l# AgriConnect Rwanda
+
+AgriConnect is a small produce marketplace for Rwandan farmer cooperatives and buyers. It includes a responsive website, buyer/farmer accounts, account settings, 20 seeded produce listings, stock-checked orders, and a compatible REST API. SQLite stores accounts, listings, orders, and stock. The demo is intended for learning and local use, not as a production service.
+
+## What is included
+
+- Flask marketplace website, secure password-based registration/login and settings, farmer inventory tools, and REST API with focused `unittest` cases.
+- Pinned Python dependencies and a native Windows PowerShell development runner.
+- Existing container, Kubernetes, and Linux service artifacts, to be aligned after local verification.
+- Network plan, operator instructions, and an evidence-first assessment report.
+
+## API
+
+| Method and path | Purpose | Authentication |
+|---|---|---|
+| `GET /health` | Container/orchestrator health check | None |
+| `GET /api/produce` | List seeded produce | None |
+| `GET /api/produce?cooperative=Huye` | Filter produce by cooperative | None |
+| `GET /api/produce/PRD-001` | Read one item | None |
+| `POST /api/orders` | Place an order and decrement demo stock | `X-API-Key` |
+| `GET /api/orders` | List orders | `X-API-Key` |
+| `GET /api/info` | Report environment, pod/host instance, and node | None |
+
+Orders must contain a JSON object with a `product_id` and positive integer `quantity`. A missing/bad API key receives `401`, a missing product receives `404`, malformed order data receives `400`, and an order larger than available stock receives `409`.
+
+## Run locally on Windows (no Docker)
+
+Run from the project directory in PowerShell:
+
+```powershell
+.\scripts\run-local.ps1
+```
+
+The runner creates a `.venv`, installs the pinned requirements, and stores local secrets under `%LOCALAPPDATA%\AgriConnect` (not in the repository). SQLite data is stored in the ignored `instance` folder. Keep the PowerShell window open while using the app; press **Ctrl+C** there to stop it.
+
+To run tests without Docker:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080) to use the marketplace. Register as a buyer to place orders and review order history; register as a farmer/cooperative to publish produce and manage stock. Passwords are stored as salted scrypt hashes. Browser form submissions use session-bound CSRF tokens, session cookies are HTTP-only with SameSite=Lax, and authenticated pages are not cached so signing out and pressing Back requires signing in again. The local development server binds only to `127.0.0.1`.
+
+## Deployment status
+
+The existing Docker, Kubernetes, and Linux service files still reflect the earlier API-only version. They are intentionally not part of this native Windows run; update and validate them after the website and account flows are confirmed locally.
+
+## Network plan
+
+| Component | Planned training VM address | Protocol/port | Actual development environment |
+|---|---|---|---|
+| Host-only gateway | `192.168.56.1/24` | — | WSL-managed |
+| Ubuntu application node | `192.168.56.10/24` | SSH `22/tcp`; API `8080/tcp` inside the host-only lab | `DESKTOP-6F79AK4`, dynamic WSL `eth0`; inspect with `ip -brief address` |
+| Admin workstation | `192.168.56.20/24` | SSH and HTTP client | Windows/WSL host |
+| Minikube node | Minikube-assigned address | Kubernetes control plane; Service port `80` | No Kubernetes context until Minikube is started |
+| API client | `127.0.0.1` | `8080/tcp` | Loopback-only native Flask development server |
+
+The `192.168.56.0/24` plan is the report's isolated VM network, not an address configured on this WSL2 host. Do not assign a static IP to WSL's managed adapter. Port-forwarding is deliberately local-only; only allow SSH/API from a trusted lab subnet if using a separate VM.
+
+## Linux and networking checks
+
+```bash
+id
+hostname
+uname -a
+ip -brief address
+ip route
+ss -ltn
+./scripts/network-check.sh
+docker ps --filter name=agriconnect-api
+```
+
+See [`docs/evidence-commands.md`](docs/evidence-commands.md) for numbered screenshot and terminal-output capture steps. See [`docs/report.md`](docs/report.md) for the assessment report draft and clearly marked evidence still needed on the assessor-facing repository/cluster.
+
+## Git and publishing
+
+This directory is a separate local Git repository. The existing CAT 1 report lists `https://github.com/umutahizapromesse/UMUTAHIZA_PROMESSE_CAT_PRACTICAL_REPOSITORY`; no remote push has been performed. Before submission, confirm the required repository is accessible, add this project to that repository (or configure an authorized remote), push the final branch, and update the report link if needed. Never commit generated keys, screenshots containing secrets, or local evidence logs.
+
+## Report export
+
+The report Markdown is `docs/report.md`. After adding the genuine screenshots under `evidence/`, render and open the print-ready HTML:
+
+```bash
+python3 scripts/render-report.py
+explorer.exe "$(wslpath -w docs/report.html)"
+```
+
+In the browser, use **Print → Save as PDF**, enable background graphics, and save the final file as `26RP00322_CAT1.pdf`. Re-render after each screenshot is added; the HTML marks missing screenshots as pending instead of inventing images.
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat network/README.md[27mcat network/README.md
+[?2004l# Isolated VM network configuration
+
+The static address in the coursework design (`192.168.56.10/24`) is for a dedicated Ubuntu Server VM attached to a host-only adapter. It must not be assigned to this WSL2 host: WSL manages the dynamic `172.20.0.0/20` interface and default route.
+
+On the disposable Ubuntu VM only:
+
+1. Inspect interfaces with `ip -brief link` and `ip -brief address`.
+2. Identify the host-only NIC from the VM settings; replace `REPLACE_WITH_HOST_ONLY_INTERFACE` in `90-agriconnect-host-only.yaml.example` with its real name.
+3. Keep the existing NAT/default-route interface unchanged. This host-only template deliberately sets no default route.
+4. Review the rendered file, copy it into `/etc/netplan/`, then use `sudo netplan try` from the VM console before `sudo netplan apply`.
+5. Set the hostname only on that VM with `sudo hostnamectl set-hostname agriconnect-node1`, then log in again and verify `hostnamectl`.
+6. Confirm the admin VM is `192.168.56.20/24`; test `ping -c 3 192.168.56.20` and `nc -vz 192.168.56.20 22` only when the peer is online and the relevant service is expected.
+
+Do not use the example as-is, overwrite the host's network configuration, or run `netplan apply` over an SSH session without an out-of-band recovery path.
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mpython3 --version[27mpython3 --version
+[?2004lPython 3.14.4
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit --version[27mgit --version
+[?2004lgit version 2.53.0
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mdocker --version[27mdocker --version
+[?2004lDocker version 29.10.0, build fdd4b8e
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mkubectl version --client[27mkubectl version --client
+[?2004lClient Version: v1.36.1
+Kustomize Version: v5.8.1
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mminikube version[27mminikube version
+[?2004lminikube: command not found
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo apt update[27msudo apt update
+[?2004l[sudo: authenticate] Password: **********          
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: *********         
+[33m0% [Working][0m[33m0% [Connected to download.docker.com (3.164.195.122)] [Waiting for headers] [Connecting to security.ubuntu.com (91.189.91.82)][0m                                                                                                                              Hit:1 https://download.docker.com/linux/ubuntu resolute InRelease
+[33m                                                                                                                              0% [Waiting for headers] [Waiting for headers][0m                                              Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+[33m                                              0% [Waiting for headers][0m[33m0% [Waiting for headers] [Waiting for headers][0m[33m0% [Waiting for headers] [Waiting for headers][0m                                              Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+[33m0% [Waiting for headers] [3 InRelease 6432 B/137 kB 5%][0m                                                       Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+[33m0% [4 InRelease 13.2 kB/137 kB 10%] [3 InRelease 13.2 kB/137 kB 10%][0m[33m0% [4 InRelease 75.2 kB/137 kB 55%] [3 InRelease 77.9 kB/137 kB 57%][0m[33m                                                                    0% [Waiting for headers] [3 InRelease 125 kB/137 kB 91%][0m[33m0% [Waiting for headers] [3 InRelease 136 kB/137 kB 99%][0m[33m                                                        0% [Waiting for headers][0m[33m0% [Waiting for headers][0m                        Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+[33m0% [5 InRelease 2388 B/137 kB 2%] [Waiting for headers][0m                                                       Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.6 kB]
+[33m0% [5 InRelease 118 kB/137 kB 87%] [6 Components-amd64 2459 B/46.6 kB 5%][0m[33m                                                                         0% [6 Components-amd64 21.3 kB/46.6 kB 46%][0m[33m29% [Waiting for headers] [6 Components-amd64 32.1 kB/46.6 kB 69%][0m[33m                                                                  29% [Waiting for headers][0m[33m29% [6 Components-amd64 store 0 B] [Waiting for headers] [Waiting for headers][0m[33m                                                                              29% [Waiting for headers] [Waiting for headers][0m                                               Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [956 kB]
+[33m29% [7 Packages 2457 B/956 kB 0%] [Waiting for headers][0m                                                       Get:8 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.6 kB]
+[33m32% [7 Packages 108 kB/956 kB 11%] [8 Components-amd64 1111 B/62.6 kB 2%][0m[33m                                                                         35% [7 Packages 202 kB/956 kB 21%][0m[33m35% [8 Components-amd64 store 0 B] [7 Packages 202 kB/956 kB 21%][0m[33m                                                                 36% [7 Packages 206 kB/956 kB 22%][0m[33m                                  53% [Waiting for headers][0m                         Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [212 kB]
+[33m53% [7 Packages store 0 B] [9 Translation-en 4096 B/212 kB 2%][0m[33m                                                              58% [7 Packages store 0 B] [Waiting for headers][0m                                                Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+[33m58% [7 Packages store 0 B] [10 Components-amd64 4096 B/110 kB 4%][0m[33m                                                                 61% [7 Packages store 0 B] [Waiting for headers][0m                                                Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [439 kB]
+[33m61% [7 Packages store 0 B] [11 Packages 7729 B/439 kB 2%][0m[33m                                                         70% [11 Packages 407 kB/439 kB 93%][0m[33m70% [9 Translation-en store 0 B] [11 Packages 407 kB/439 kB 93%][0m[33m                                                                71% [9 Translation-en store 0 B] [Waiting for headers][0m                                                      Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+[33m71% [9 Translation-en store 0 B] [12 Translation-en 6930 B/142 kB 5%][0m[33m                                                                     73% [12 Translation-en 79.8 kB/142 kB 56%][0m[33m73% [10 Components-amd64 store 0 B] [12 Translation-en 79.8 kB/142 kB 56%][0m[33m                                                                          75% [10 Components-amd64 store 0 B] [Waiting for headers][0m                                                         Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+[33m75% [10 Components-amd64 store 0 B] [13 Components-amd64 10.8 kB/208 kB 5%][0m[33m                                                                           76% [13 Components-amd64 45.9 kB/208 kB 22%][0m[33m76% [11 Packages store 0 B] [13 Components-amd64 51.3 kB/208 kB 25%][0m[33m                                                                    80% [11 Packages store 0 B] [Waiting for headers][0m                                                 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [685 kB]
+[33m80% [11 Packages store 0 B] [14 Packages 7637 B/685 kB 1%][0m[33m                                                          83% [14 Packages 137 kB/685 kB 20%][0m[33m83% [12 Translation-en store 0 B] [14 Packages 137 kB/685 kB 20%][0m[33m                                                                 84% [14 Packages 157 kB/685 kB 23%][0m[33m84% [13 Components-amd64 store 0 B] [14 Packages 158 kB/685 kB 23%][0m[33m                                                                   89% [14 Packages 397 kB/685 kB 58%][0m[33m                                   96% [Waiting for headers][0m                         Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [141 kB]
+[33m97% [15 Translation-en 15.0 kB/141 kB 11%][0m[33m97% [14 Packages store 0 B] [15 Translation-en 15.0 kB/141 kB 11%][0m[33m                                                                  99% [14 Packages store 0 B] [Waiting for headers][0m                                                 Get:16 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+[33m100% [14 Packages store 0 B] [16 Components-amd64 1056 B/1056 B 100%][0m[33m                                                                     100% [14 Packages store 0 B][0m[33m                            100% [Working][0m[33m100% [15 Translation-en store 0 B][0m[33m                                  100% [Working][0m[33m100% [16 Components-amd64 store 0 B][0m[33m                                    100% [Working][0m              Fetched 3414 kB in 3s (1050 kB/s)
+Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 4%Reading package lists... 4%Reading package lists... 6%Reading package lists... 6%Reading package lists... 44%Reading package lists... 55%Reading package lists... 55%Reading package lists... 76%Reading package lists... 76%Reading package lists... 77%Reading package lists... 77%Reading package lists... 77%Reading package lists... 77%Reading package lists... 78%Reading package lists... 78%Reading package lists... 78%Reading package lists... 78%Reading package lists... 82%Reading package lists... 82%Reading package lists... 83%Reading package lists... 83%Reading package lists... 85%Reading package lists... 85%Reading package lists... 85%Reading package lists... 85%Reading package lists... 88%Reading package lists... 88%Reading package lists... 89%Reading package lists... 89%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 92%Reading package lists... 92%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 95%Reading package lists... 95%Reading package lists... 97%Reading package lists... 97%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%                             Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                [1m91 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[0m[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo apt install -y git curl openssl python3 python3-venv python3-pip \[27m
+[7m  iproute2 iputils-ping netcat-openbsd ufw zip[27m[Asudo apt install -y git curl openssl python3 python3-venv python3-pip \
+  iproute2 iputils-ping netcat-openbsd ufw zip
+[?2004lReading package lists... 0%Reading package lists... 100%                              Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                git is already the newest version (1:2.53.0-1ubuntu1.2).
+curl is already the newest version (8.18.0-1ubuntu2.8).
+openssl is already the newest version (3.5.5-1ubuntu3.8).
+openssl set to manually installed.
+python3 is already the newest version (3.14.3-0ubuntu2).
+python3-venv is already the newest version (3.14.3-0ubuntu2).
+python3-pip is already the newest version (25.1.1+dfsg-1ubuntu2).
+iproute2 is already the newest version (6.19.0-1ubuntu1.1).
+iputils-ping is already the newest version (3:20250605-1ubuntu1).
+netcat-openbsd is already the newest version (1.234-1).
+Solving dependencies... 0%Solving dependencies... 10%                            The following packages were automatically installed and are no longer required:
+  bridge-utils  dns-root-data  dnsmasq-base  pigz  ubuntu-fan
+Use 'sudo apt autoremove' to remove them.
+
+Installing:
+[32m  ufw  zip
+[0m
+Installing dependencies:
+[32m  unzip
+[0m
+Summary:
+  Upgrading: 0, Installing: 3, Removing: 0, Not Upgrading: 91
+  Download size: 525 kB
+  Space needed: 1859 kB / 1022 GB available
+
+[33m0% [Working][0m[33m0% [Connecting to archive.ubuntu.com (185.125.190.81)][0m                                                      Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 ufw all 0.36.2-9build1 [170 kB]
+[33m                                                      0% [1 ufw 2404 B/170 kB 1%][0m[33m6% [1 ufw 40.1 kB/170 kB 24%][0m[33m14% [1 ufw 91.4 kB/170 kB 54%][0m[33m                              32% [Working][0m             Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 unzip amd64 6.0-29ubuntu1 [180 kB]
+[33m33% [2 unzip 2404 B/180 kB 1%][0m[33m46% [2 unzip 86.0 kB/180 kB 48%][0m[33m                                67% [Waiting for headers][0m                         Get:3 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 zip amd64 3.0-15ubuntu3.1 [176 kB]
+[33m67% [3 zip 84 B/176 kB 0%][0m[33m74% [3 zip 46.1 kB/176 kB 26%][0m[33m                              92% [3 zip 170 kB/176 kB 97%][0m[33m                             100% [Working][0m              Fetched 525 kB in 5s (111 kB/s)
+Preconfiguring packages ...
+
+7[0;31r8[1ASelecting previously unselected package ufw.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 80919 files and directories currently installed.)
+Preparing to unpack .../ufw_0.36.2-9build1_all.deb ...
+7[32;0f[42m[30mProgress: [  0%][49m[39m [                                                                                                                          ] 87[32;0f[42m[30mProgress: [  8%][49m[39m [█████████▍                                                                                                                ] 8Unpacking ufw (0.36.2-9build1) ...
+7[32;0f[42m[30mProgress: [ 15%][49m[39m [██████████████████▊                                                                                                       ] 8Selecting previously unselected package unzip.
+Preparing to unpack .../unzip_6.0-29ubuntu1_amd64.deb ...
+7[32;0f[42m[30mProgress: [ 23%][49m[39m [████████████████████████████▏                                                                                             ] 8Unpacking unzip (6.0-29ubuntu1) ...
+7[32;0f[42m[30mProgress: [ 31%][49m[39m [█████████████████████████████████████▌                                                                                    ] 8Selecting previously unselected package zip.
+Preparing to unpack .../zip_3.0-15ubuntu3.1_amd64.deb ...
+7[32;0f[42m[30mProgress: [ 38%][49m[39m [██████████████████████████████████████████████▉                                                                           ] 8Unpacking zip (3.0-15ubuntu3.1) ...
+7[32;0f[42m[30mProgress: [ 46%][49m[39m [████████████████████████████████████████████████████████▎                                                                 ] 8Setting up unzip (6.0-29ubuntu1) ...
+7[32;0f[42m[30mProgress: [ 54%][49m[39m [█████████████████████████████████████████████████████████████████▋                                                        ] 87[32;0f[42m[30mProgress: [ 62%][49m[39m [███████████████████████████████████████████████████████████████████████████                                               ] 8Setting up ufw (0.36.2-9build1) ...
+7[32;0f[42m[30mProgress: [ 69%][49m[39m [████████████████████████████████████████████████████████████████████████████████████▍                                     ] 8Creating config file /etc/ufw/before.rules with new version
+Creating config file /etc/ufw/before6.rules with new version
+Creating config file /etc/ufw/after.rules with new version
+Creating config file /etc/ufw/after6.rules with new version
+Created symlink '/etc/systemd/system/multi-user.target.wants/ufw.service' → '/usr/lib/systemd/system/ufw.service'.
+7[32;0f[42m[30mProgress: [ 77%][49m[39m [█████████████████████████████████████████████████████████████████████████████████████████████▊                            ] 8Setting up zip (3.0-15ubuntu3.1) ...
+7[32;0f[42m[30mProgress: [ 85%][49m[39m [███████████████████████████████████████████████████████████████████████████████████████████████████████▏                  ] 87[32;0f[42m[30mProgress: [ 92%][49m[39m [████████████████████████████████████████████████████████████████████████████████████████████████████████████████▌         ] 8Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for rsyslog (8.2512.0-1ubuntu4.2) ...
+
+7[0;32r8[1A[J[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mmkdir -p "$HOME/.venvs"[27mmkdir -p "$HOME/.venvs"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mpython3 -m venv "$HOME/.venvs/agriconnect"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpython3 -m venv "$HOME/.venvs/agriconnect"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m"$HOME/.venvs/agriconnect/bin/python" -m pip install -r requirements.txt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C"$HOME/.venvs/agriconnect/bin/python" -m pip install -r requirements.txt
+[?2004lCollecting blinker==1.9.0 (from -r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click==8.5.1 (from -r requirements.txt (line 2))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting Flask==3.1.2 (from -r requirements.txt (line 3))
+  Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==23.0.0 (from -r requirements.txt (line 4))
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 5))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting Jinja2==3.1.6 (from -r requirements.txt (line 6))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 7))
+  Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting packaging==26.4 (from -r requirements.txt (line 8))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 9))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, Flask
+[?25l[2K   [38;5;197m━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m3/9[0m [click][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━[0m [32m6/9[0m [Jinja2][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━[0m [32m8/9[0m [Flask][2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m9/9[0m [Flask]
+[?25h[1A[2KSuccessfully installed Flask-3.1.2 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mTEST_DIR="$(mktemp -d)"[27m
+[7mAGRI_API_KEY=test-only-key \[27m
+[7mAGRI_SESSION_SECRET=test-only-session-secret \[27m
+[7mAGRI_DATABASE_PATH="$TEST_DIR/test.sqlite3" \[27m
+[7m"$HOME/.venvs/agriconnect/bin/python" -m unittest discover -s tests -v[27m[A[A[A[ATEST_DIR="$(mktemp -d)"
+AGRI_API_KEY=test-only-key \
+AGRI_SESSION_SECRET=test-only-session-secret \
+AGRI_DATABASE_PATH="$TEST_DIR/test.sqlite3" \
+"$HOME/.venvs/agriconnect/bin/python" -m unittest discover -s tests -v
+[?2004ltest_api_order_confirms_and_decrements_stock (test_app.AgriConnectApiTests.test_api_order_confirms_and_decrements_stock) ... [32mok[0m
+test_authenticated_marketplace_response_is_not_cached (test_app.AgriConnectApiTests.test_authenticated_marketplace_response_is_not_cached) ... [32mok[0m
+test_buyer_cannot_access_farmer_tools (test_app.AgriConnectApiTests.test_buyer_cannot_access_farmer_tools) ... [32mok[0m
+test_buyer_places_order_and_sees_persistent_order_history (test_app.AgriConnectApiTests.test_buyer_places_order_and_sees_persistent_order_history) ... [32mok[0m
+test_farmer_can_publish_and_update_only_owned_listings (test_app.AgriConnectApiTests.test_farmer_can_publish_and_update_only_owned_listings) ... [32mok[0m
+test_farmer_join_link_preselects_farmer_account (test_app.AgriConnectApiTests.test_farmer_join_link_preselects_farmer_account) ... [32mok[0m
+test_health_is_available_without_authentication (test_app.AgriConnectApiTests.test_health_is_available_without_authentication) ... [32mok[0m
+test_instance_information_is_reported (test_app.AgriConnectApiTests.test_instance_information_is_reported) ... [32mok[0m
+test_login_rejects_bad_credentials_and_logout_clears_session (test_app.AgriConnectApiTests.test_login_rejects_bad_credentials_and_logout_clears_session) ... [32mok[0m
+test_marketplace_renders_and_searches_produce (test_app.AgriConnectApiTests.test_marketplace_renders_and_searches_produce) ... [32mok[0m
+test_order_rejects_invalid_quantity (test_app.AgriConnectApiTests.test_order_rejects_invalid_quantity) ... [32mok[0m
+test_order_rejects_stock_overrun_without_changing_stock (test_app.AgriConnectApiTests.test_order_rejects_stock_overrun_without_changing_stock) ... [32mok[0m
+test_order_requires_a_valid_api_key (test_app.AgriConnectApiTests.test_order_requires_a_valid_api_key) ... [32mok[0m
+test_orders_and_stock_persist_when_app_restarts (test_app.AgriConnectApiTests.test_orders_and_stock_persist_when_app_restarts) ... [32mok[0m
+test_orders_are_protected_and_listed_in_legacy_shape (test_app.AgriConnectApiTests.test_orders_are_protected_and_listed_in_legacy_shape) ... [32mok[0m
+test_produce_api_and_cooperative_filter (test_app.AgriConnectApiTests.test_produce_api_and_cooperative_filter) ... [32mok[0m
+test_registration_login_and_password_hashing (test_app.AgriConnectApiTests.test_registration_login_and_password_hashing) ... [32mok[0m
+test_registration_requires_csrf_valid_password_and_unique_email (test_app.AgriConnectApiTests.test_registration_requires_csrf_valid_password_and_unique_email) ... [32mok[0m
+test_settings_reject_wrong_current_password (test_app.AgriConnectApiTests.test_settings_reject_wrong_current_password) ... [32mok[0m
+test_settings_update_profile_and_password (test_app.AgriConnectApiTests.test_settings_update_profile_and_password) ... [32mok[0m
+test_single_produce_and_missing_item (test_app.AgriConnectApiTests.test_single_produce_and_missing_item) ... [32mok[0m
+test_startup_fails_without_required_secrets (test_app.AgriConnectApiTests.test_startup_fails_without_required_secrets) ... [32mok[0m
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.815s
+
+[32mOK[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mCONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/agriconnect"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CCONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/agriconnect"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7minstall -d -m 0700 "$CONFIG_DIR"[27minstall -d -m 0700 "$CONFIG_DIR"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mumask 077[27mumask 077
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mtest -s "$CONFIG_DIR/local-api-key" || openssl rand -hex 32 > "$CONFIG_DIR/local-api-key"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctest -s "$CONFIG_DIR/local-api-key" || openssl rand -hex 32 > "$CONFIG_DIR/local-api-key"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mtest -s "$CONFIG_DIR/session-secret" || openssl rand -hex 32 > "$CONFIG_DIR/session-secret"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ctest -s "$CONFIG_DIR/session-secret" || openssl rand -hex 32 > "$CONFIG_DIR/session-secret"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mchmod 0600 "$CONFIG_DIR/local-api-key" "$CONFIG_DIR/session-secret"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cchmod 0600 "$CONFIG_DIR/local-api-key" "$CONFIG_DIR/session-secret"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ chmod 0600 "$CONFIG_DIR/local-api-key" "$CONFIG_DIR/session-secret"[1P[1P[1P[1P[1P[1P[1P[1P[1P[1P[1@l[1@s
+[?2004l/home/promesse/.config/agriconnect/local-api-key  /home/promesse/.config/agriconnect/session-secret
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ ls [K[K[Kls "$CONFIG_DIR/local-api-key" "$CONFIG_DIR/session-secret"[C[1@ [1@-[1@l[1@a[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l-rw------- 1 promesse promesse 65 Dec  4 18:23 /home/promesse/.config/agriconnect/local-api-key
+-rw------- 1 promesse promesse 65 Dec  5 17:40 /home/promesse/.config/agriconnect/session-secret
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mmkdir -p instance[27mmkdir -p instance
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mexport AGRI_API_KEY="$(<"$CONFIG_DIR/local-api-key")"[27m
+[7mexport AGRI_SESSION_SECRET="$(<"$CONFIG_DIR/session-secret")"[27m
+[7mexport AGRI_DATABASE_PATH="$PWD/instance/agriconnect.sqlite3"[27m
+[7mexport APP_ENV=local[27m
+[7mexport AGRI_SECURE_COOKIE=false[27m[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ export AGRI_API_KEY="$(<"$CONFIG_DIR/local-api-key")"
+export AGRI_SESSION_SECRET="$(<"$CONFIG_DIR/session-secret")"
+export AGRI_DATABASE_PATH="$PWD/instance/agriconnect.sqlite3"
+export APP_ENV=local
+export AGRI_SECURE_COOKIE=false
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m"$HOME/.venvs/agriconnect/bin/python" -m flask --app app run \[27m
+[7m  --host 127.0.0.1 --port 8080[27m[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ "$HOME/.venvs/agriconnect/bin/python" -m flask --app app run \
+  --host 127.0.0.1 --port 8080
+[?2004l * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+[33mPress CTRL+C to quit[0m
+^C[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mss -ltn | grep -E 'State|:8080([[:space:]]|$)'[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Css -ltn | grep -E 'State|:8080([[:space:]]|$)'
+[?2004l[01;31m[KState[m[K  Recv-Q Send-Q  Local Address:Port  Peer Address:Port
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ ss -ltn | grep -E 'State|:8080([[:space:]]|$)'[C
+[?2004l[01;31m[KState[m[K  Recv-Q Send-Q  Local Address:Port  Peer Address:Port
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnc -vz 127.0.0.1 8080[27mnc -vz 127.0.0.1 8080
+[?2004lnc: connect to 127.0.0.1 port 8080 (tcp) failed: Connection refused
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mdocker ps[27mdocker ps
+[?2004lCONTAINER ID   IMAGE                                 COMMAND                  CREATED              STATUS              PORTS                                                                                                                                  NAMES
+996a5932d88b   gcr.io/k8s-minikube/kicbase:v0.0.51   "/usr/local/bin/entr…"   About a minute ago   Up About a minute   127.0.0.1:57696->22/tcp, 127.0.0.1:57698->2376/tcp, 127.0.0.1:57697->5000/tcp, 127.0.0.1:57700->8443/tcp, 127.0.0.1:57699->32443/tcp   minikube
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mdocker ps -a[27mdocker ps -a
+[?2004lCONTAINER ID   IMAGE                                 COMMAND                  CREATED              STATUS                     PORTS                                                                                                                                  NAMES
+996a5932d88b   gcr.io/k8s-minikube/kicbase:v0.0.51   "/usr/local/bin/entr…"   About a minute ago   Up About a minute          127.0.0.1:57696->22/tcp, 127.0.0.1:57698->2376/tcp, 127.0.0.1:57697->5000/tcp, 127.0.0.1:57700->8443/tcp, 127.0.0.1:57699->32443/tcp   minikube
+05ff42344630   campus-notes:local                    "/nodejs/bin/node sr…"   5 days ago           Exited (255) 5 days ago    0.0.0.0:3000->3000/tcp                                                                                                                 campus-notes
+ab5eb3cf0c85   hello-world                           "/hello"                 2 weeks ago          Exited (0) 2 weeks ago                                                                                                                                            agitated_leakey
+ea7488e110cf   hello-world                           "/hello"                 2 weeks ago          Exited (0) 2 weeks ago                                                                                                                                            blissful_dijkstra
+f4fcef2e3ccd   hello-world                           "/hello"                 2 weeks ago          Exited (0) 2 weeks ago                                                                                                                                            pensive_perlman
+b28f7d0750b3   hello-world                           "/hello"                 2 weeks ago          Exited (0) 2 weeks ago                                                                                                                                            lucid_kilby
+0a116c18b434   node:24-slim                          "docker-entrypoint.s…"   3 weeks ago          Exited (255) 2 weeks ago                                                                                                                                          cn-sandbox
+95ecefee088c   hello-world                           "/hello"                 3 weeks ago          Exited (0) 3 weeks ago                                                                                                                                            lucid_chebyshev
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mminikube status[27mminikube status
+[?2004lminikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mkubectl get pods[27mkubectl get pods
+[?2004lNo resources found in default namespace.
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mminikube status[27mminikube status
+[?2004lminikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mkubectl get nodes[27mkubectl get nodes
+[?2004lNAME       STATUS   ROLES           AGE     VERSION
+minikube   Ready    control-plane   2m17s   v1.37.0
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mkubectl get pods -A[27mkubectl get pods -A
+[?2004lNAMESPACE     NAME                               READY   STATUS    RESTARTS   AGE
+kube-system   coredns-559f6c778d-zfdxt           1/1     Running   0          2m14s
+kube-system   etcd-minikube                      1/1     Running   0          2m22s
+kube-system   kindnet-flp8d                      1/1     Running   0          2m14s
+kube-system   kube-apiserver-minikube            1/1     Running   0          2m20s
+kube-system   kube-controller-manager-minikube   1/1     Running   0          2m20s
+kube-system   kube-proxy-w8j6s                   1/1     Running   0          2m14s
+kube-system   kube-scheduler-minikube            1/1     Running   0          2m21s
+kube-system   storage-provisioner                1/1     Running   0          2m17s
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mkubectl get services -A[27mkubectl get services -A
+[?2004lNAMESPACE     NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
+default       kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP                  2m28s
+kube-system   kube-dns     ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   2m27s
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mls -la[27mls -la
+[?2004ltotal 136
+drwxr-xr-x 14 promesse promesse  4096 Dec  5 17:03 [0m[01;34m.[0m
+drwxr-x--- 17 promesse promesse  4096 Dec  5 17:42 [01;34m..[0m
+-rw-r--r--  1 promesse promesse   108 Dec  5 15:53 .dockerignore
+-rw-r--r--  1 promesse promesse    25 Dec  5 17:03 .dockerignore:Zone.Identifier
+-rw-r--r--  1 promesse promesse    81 Dec  5 16:14 .gitignore
+-rw-r--r--  1 promesse promesse    25 Dec  5 17:03 .gitignore:Zone.Identifier
+drwxr-xr-x  5 promesse promesse  4096 Dec  5 17:03 [01;34m.venv[0m
+-rw-r--r--  1 promesse promesse   998 Dec  5 16:13 Dockerfile
+-rw-r--r--  1 promesse promesse   280 Dec  5 15:53 Makefile
+-rw-r--r--  1 promesse promesse    25 Dec  5 17:03 Makefile:Zone.Identifier
+-rw-r--r--  1 promesse promesse  5327 Dec  5 16:37 README.md
+-rw-r--r--  1 promesse promesse    25 Dec  5 17:03 README.md:Zone.Identifier
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:39 [01;34m__pycache__[0m
+-rw-r--r--  1 promesse promesse 29688 Dec  5 16:36 app.py
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mdeploy[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mdocs[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:31 [01;34mevidence[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:41 [01;34minstance[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mk8s[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mnetwork[0m
+-rw-r--r--  1 promesse promesse   142 Dec  5 15:53 requirements.txt
+-rw-r--r--  1 promesse promesse    25 Dec  5 17:03 requirements.txt:Zone.Identifier
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mscripts[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mstatic[0m
+drwxr-xr-x  2 promesse promesse  4096 Dec  5 17:03 [01;34mtemplates[0m
+drwxr-xr-x  3 promesse promesse  4096 Dec  5 17:03 [01;34mtests[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mfind . -maxdepth 3 -type f \( -name "Dockerfile" -o -name "*.yaml" -o -name "*.yml" -o -name "package.js[27m[7mo[27m[7mn" \)[27m[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ find . -maxdepth 3 -type f \( -name "Dockerfile" -o -name "*.yaml" -o -name "*.yml" -o -name "package.json" \)
+[?2004l./Dockerfile
+./k8s/namespace.yaml
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat package.json[27mcat package.json
+[?2004lcat: package.json: No such file or directory
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat Dockerfile[27mcat Dockerfile
+[?2004lFROM python:3.12-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --requirement requirements.txt \
+    && groupadd --gid 10001 agriconnect \
+    && useradd --uid 10001 --gid agriconnect --no-create-home --shell /usr/sbin/nologin agriconnect
+
+COPY --chown=10001:10001 app.py .
+USER 10001:10001
+
+FROM base AS test
+COPY --chown=10001:10001 tests ./tests
+CMD ["sh", "-c", "AGRI_API_KEY=test-only-key exec python -m unittest discover -s tests -v"]
+
+FROM base AS runtime
+ENV PORT=8080 \
+    APP_ENV=production
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.getenv('PORT', '8080') + '/health', timeout=2)"]
+
+CMD ["sh", "-c", "exec gunicorn --workers 1 --bind 0.0.0.0:${PORT} --access-logfile - --error-logfile - app:app"]
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat requirements.txt[27mcat requirements.txt
+[?2004lblinker==1.9.0
+click==8.5.1
+Flask==3.1.2
+gunicorn==23.0.0
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.4
+Werkzeug==3.1.9
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mls -la k8s/[27mls -la k8s/
+[?2004ltotal 12
+drwxr-xr-x  2 promesse promesse 4096 Dec  5 17:03 [0m[01;34m.[0m
+drwxr-xr-x 14 promesse promesse 4096 Dec  5 17:03 [01;34m..[0m
+-rw-r--r--  1 promesse promesse 2989 Dec  5 16:13 namespace.yaml
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat k8s/namespace.yaml[27mcat k8s/namespace.yaml
+[?2004lapiVersion: v1
+kind: Namespace
+metadata:
+  name: agriconnect
+  labels:
+    app.kubernetes.io/part-of: agriconnect
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agriconnect-config
+  namespace: agriconnect
+data:
+  PORT: "8080"
+  APP_ENV: "production"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agriconnect-api
+  namespace: agriconnect
+  labels:
+    app.kubernetes.io/name: agriconnect-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agriconnect-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agriconnect-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: agriconnect-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: agriconnect-config
+          env:
+            - name: AGRI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: agriconnect-api-secret
+                  key: api-key
+                  optional: false
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agriconnect-api
+  namespace: agriconnect
+  labels:
+    app.kubernetes.io/name: agriconnect-api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: agriconnect-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mhead -40 app.py[27mhead -40 app.py
+[?2004l"""AgriConnect Rwanda produce marketplace."""
+
+from __future__ import annotations
+
+import hmac
+import os
+import re
+import secrets
+import socket
+import sqlite3
+from datetime import datetime, timezone
+from functools import wraps
+from pathlib import Path
+
+from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
+
+
+SEED_PRODUCE = [
+    {
+        "id": "PRD-001",
+        "name": "Irish potatoes",
+        "cooperative": "Musanze Farmers Cooperative",
+        "unit": "kg",
+        "price_rwf": 450,
+        "stock": 1200,
+    },
+    {
+        "id": "PRD-002",
+        "name": "Fresh beans",
+        "cooperative": "Huye Growers Cooperative",
+        "unit": "kg",
+        "price_rwf": 800,
+        "stock": 700,
+    },
+    {
+        "id": "PRD-003",
+        "name": "Avocados",
+        "cooperative": "Rulindo Harvest Cooperative",
+        "unit": "crate",
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mCOPY --chown=10001:10001 app.py .[27mCOPY --chown=10001:10001 app.py .
+[?2004lCOPY: command not found
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgrep -nE 'sqlite3.connect|DATABASE|instance_path|mkdir|/tmp' app.py[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgrep -nE 'sqlite3.connect|DATABASE|instance_path|mkdir|/tmp' app.py
+[?2004l[32m[K213[m[K[36m[K:[m[K        [01;31m[KDATABASE[m[K=os.environ.get(
+[32m[K214[m[K[36m[K:[m[K            "AGRI_[01;31m[KDATABASE[m[K_PATH", str(Path(app.[01;31m[Kinstance_path[m[K) / "agriconnect.sqlite3")
+[32m[K230[m[K[36m[K:[m[K    database_path = app.config["[01;31m[KDATABASE[m[K"]
+[32m[K232[m[K[36m[K:[m[K        Path(database_path).parent.[01;31m[Kmkdir[m[K(parents=True, exist_ok=True)
+[32m[K235[m[K[36m[K:[m[K        connection = [01;31m[Ksqlite3.connect[m[K(database_path, timeout=10)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mfind templates static -maxdepth 2 -type f[27mfind templates static -maxdepth 2 -type f
+[?2004ltemplates/account.html
+templates/index.html
+templates/settings.html
+templates/base.html
+templates/login.html
+templates/inventory.html
+templates/product_new.html
+templates/register.html
+static/styles.css
+static/favicon.svg
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcat .dockerignore[27mcat .dockerignore
+[?2004l.git
+.gitignore
+.env
+.local-api-key
+evidence/
+*.pdf
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+docs/
+k8s/
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mls -la scripts deploy[27mls -la scripts deploy
+[?2004ldeploy:
+total 16
+drwxr-xr-x  2 promesse promesse 4096 Dec  5 17:03 [0m[01;34m.[0m
+drwxr-xr-x 14 promesse promesse 4096 Dec  5 17:03 [01;34m..[0m
+-rw-r--r--  1 promesse promesse  602 Dec  5 15:53 agriconnect.service
+-rw-r--r--  1 promesse promesse   25 Dec  5 17:03 agriconnect.service:Zone.Identifier
+
+scripts:
+total 56
+drwxr-xr-x  2 promesse promesse 4096 Dec  5 17:03 [01;34m.[0m
+drwxr-xr-x 14 promesse promesse 4096 Dec  5 17:03 [01;34m..[0m
+-rw-r--r--  1 promesse promesse 2112 Dec  5 16:13 linux-setup.sh
+-rw-r--r--  1 promesse promesse  527 Dec  5 15:53 network-check.sh
+-rw-r--r--  1 promesse promesse   25 Dec  5 17:03 network-check.sh:Zone.Identifier
+-rw-r--r--  1 promesse promesse 1094 Dec  5 15:53 perf-smoke.py
+-rw-r--r--  1 promesse promesse   25 Dec  5 17:03 perf-smoke.py:Zone.Identifier
+-rw-r--r--  1 promesse promesse 6914 Dec  5 15:53 render-report.py
+-rw-r--r--  1 promesse promesse   25 Dec  5 17:03 render-report.py:Zone.Identifier
+-rw-r--r--  1 promesse promesse 2296 Dec  5 16:18 run-local.ps1
+-rw-r--r--  1 promesse promesse 1451 Dec  5 16:13 run-local.sh
+-rw-r--r--  1 promesse promesse  289 Dec  5 15:53 stop-local.sh
+-rw-r--r--  1 promesse promesse   25 Dec  5 17:03 stop-local.sh:Zone.Identifier
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msed -n '195,270p' app.py[27msed -n '195,270p' app.py
+[?2004l    "PRD-011": "🥕",
+    "PRD-012": "🍍",
+    "PRD-013": "🍌",
+    "PRD-014": "🟣",
+    "PRD-015": "🌶️",
+    "PRD-016": "🥜",
+    "PRD-017": "🌾",
+    "PRD-018": "🫛",
+    "PRD-019": "🍆",
+    "PRD-020": "🫑",
+}
+
+
+def create_app(test_config: dict | None = None) -> Flask:
+    app = Flask(__name__)
+    app.config.from_mapping(
+        AGRI_API_KEY=os.environ.get("AGRI_API_KEY", ""),
+        APP_ENV=os.environ.get("APP_ENV", "development"),
+        DATABASE=os.environ.get(
+            "AGRI_DATABASE_PATH", str(Path(app.instance_path) / "agriconnect.sqlite3")
+        ),
+        SECRET_KEY=os.environ.get("AGRI_SESSION_SECRET", ""),
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.environ.get("AGRI_SECURE_COOKIE", "").lower() == "true",
+        INSTANCE_ID=os.environ.get("POD_NAME") or socket.gethostname(),
+        NODE_NAME=os.environ.get("NODE_NAME", "local"),
+    )
+    if test_config:
+        app.config.update(test_config)
+    if not app.config["AGRI_API_KEY"]:
+        raise RuntimeError("AGRI_API_KEY must be configured; refusing to start without it")
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError("AGRI_SESSION_SECRET must be configured; refusing to start without it")
+
+    database_path = app.config["DATABASE"]
+    if database_path != ":memory:":
+        Path(database_path).parent.mkdir(parents=True, exist_ok=True)
+
+    def connect_db() -> sqlite3.Connection:
+        connection = sqlite3.connect(database_path, timeout=10)
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute("PRAGMA busy_timeout = 10000")
+        return connection
+
+    def initialize_db() -> None:
+        db = connect_db()
+        try:
+            db.execute("PRAGMA journal_mode = WAL")
+            db.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                    password_hash TEXT NOT NULL,
+                    role TEXT NOT NULL CHECK (role IN ('buyer', 'farmer')),
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS products (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    cooperative TEXT NOT NULL,
+                    unit TEXT NOT NULL,
+                    price_rwf INTEGER NOT NULL CHECK (price_rwf > 0),
+                    stock INTEGER NOT NULL CHECK (stock >= 0),
+                    seller_id INTEGER REFERENCES users(id) ON DELETE SET NULL
+                );
+                CREATE TABLE IF NOT EXISTS orders (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    public_id TEXT NOT NULL UNIQUE,
+                    product_id TEXT NOT NULL,
+                    buyer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                    quantity INTEGER NOT NULL CHECK (quantity > 0),
+                    unit TEXT NOT NULL,
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgrep -n -A8 -B3 'health' app.py[27mgrep -n -A8 -B3 'health' app.py
+[?2004l[32m[K710[m[K[36m[K-[m[K        flash("Your listing has been updated.", "success")
+[32m[K711[m[K[36m[K-[m[K        return redirect(url_for("farmer_inventory"))
+[32m[K712[m[K[36m[K-[m[K
+[32m[K713[m[K[36m[K:[m[K    @app.get("/[01;31m[Khealth[m[K")
+[32m[K714[m[K[36m[K:[m[K    def [01;31m[Khealth[m[K():
+[32m[K715[m[K[36m[K-[m[K        get_db().execute("SELECT 1")
+[32m[K716[m[K[36m[K:[m[K        return jsonify(status="[01;31m[Khealth[m[Ky", service="agriconnect-api"), 200
+[32m[K717[m[K[36m[K-[m[K
+[32m[K718[m[K[36m[K-[m[K    @app.get("/api/produce")
+[32m[K719[m[K[36m[K-[m[K    def list_produce():
+[32m[K720[m[K[36m[K-[m[K        cooperative = request.args.get("cooperative", "").strip()
+[32m[K721[m[K[36m[K-[m[K        query = "SELECT * FROM products"
+[32m[K722[m[K[36m[K-[m[K        params: tuple[object, ...] = ()
+[32m[K723[m[K[36m[K-[m[K        if cooperative:
+[32m[K724[m[K[36m[K-[m[K            query += " WHERE cooperative LIKE ?"
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnano Dockerfile[27mnano Dockerfile
+[?2004l[?2004h[?1049h[22;0;0t[1;32r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[30;66H(B[0;7m[ Reading... ](B[m[30;50H(B[0;7m[ Read 29 lines (converted from DOS format) ](B[m[H(B[0;7m  GNU nano 8.7.1                                                      Dockerfile                                                                [1;143H(B[m[31d(B[0;7m^G(B[m Help[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[32d(B[0;7m^X(B[m Exit[32;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[32;129H(B[0;7m^B(B[m Where Was[2dFROM python:3.12-slim AS base[4dENV PYTHONDONTWRITEBYTECODE=1 \[5;5HPYTHONUNBUFFERED=1 \[6;5HPIP_NO_CACHE_DIR=1[8dWORKDIR /app[10dCOPY requirements.txt .[11dRUN pip install --no-cache-dir --requirement requirements.txt \[12;5H&& groupadd --gid 10001 agriconnect \[13;5H&& useradd --uid 10001 --gid agriconnect --no-create-home --shell /usr/sbin/nologin agriconnect[15dCOPY --chown=10001:10001 app.py .[16dUSER 10001:10001[18dFROM base AS test[19dCOPY --chown=10001:10001 tests ./tests[20dCMD ["sh", "-c", "AGRI_API_KEY=test-only-key exec python -m unittest discover -s tests -v"][22dFROM base AS runtime[23dENV PORT=8080 \[24;5HAPP_ENV=production[26dEXPOSE 8080[27dHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \[28;5HCMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('[94mhttp://127.0.0.1:'[39m(B[m + os.getenv('PORT', '8080') + '/health', timeou(B[0;7m>[2;1H(B[m[?12l[?25h[?25l[1;82H(B[0;7m*[143G(B[m[2;30r[30;1H
+[1;32r[29;1HCMD ["sh", "-c", "exec gunicorn --workers 1 --bind 0.0.0.0:${PORT} --access-logfile - --error-logfile - app:app"][2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[K[?12l[?25h[?25l[30;63H(B[0;7m[ Nothing was cut ](B[m[?12l[?25h[2d[?25l[30;82H[?12l[?25h[2d[?25lCMD ["sh", "-c", "AGRI_API_KEY=test-only-key AGRI_SESSION_SECRET=test-session-secret exec python -m unittest discover -s tests -v"][4dFROM base AS runtime[6dENV PORT=8080 \[7;5HAPP_ENV=production \[8;5HAGRI_DATABASE_PATH=/data/agriconnect.sqlite3[10dEXPOSE 8080[12dHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \[13;5HCMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('[94mhttp://127.0.0.1:'[39m(B[m + os.getenv('PORT', '8080') + '/health', timeou(B[0;7m>[15;1H(B[mCMD ["sh", "-c", "exec gunicorn --workers 1 --bind 0.0.0.0:${PORT} --access-logfile - --error-logfile - app:app"][30d[K[16d[?12l[?25h[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HCOPY --chown=10001:10001 tests ./tests[?25l[?12l[?25h7[2;30r8[4T[1;32r[3;1HUSER 10001:10001[5dFROM base AS test[2d[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HCOPY --chown=10001:10001 static ./static[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HCOPY --chown=10001:10001 templates ./templates[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HCOPY --chown=10001:10001 app.py .[?25l[?12l[?25h7[2;30r8M[1;32r[2;1H[?25l[?12l[?25h7[2;30r8M[1;32r[2;5H&& useradd --uid 10001 --gid agriconnect --no-create-home --shell /usr/sbin/nologin agriconnect[?25l[?12l[?25h7[2;30r8M[1;32r[2;5H&& groupadd --gid 10001 agriconnect \[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HRUN pip install --no-cache-dir --requirement requirements.txt \[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HCOPY requirements.txt .[?25l[?12l[?25h7[2;30r8M[1;32r[2;1H[?25l[?12l[?25h7[2;29r8M[1;32r[2;1HWORKDIR /app[?25l[?12l[?25h7[2;30r8M[1;32r[2;1H[?25l[?12l[?25h7[2;29r8M[1;32r[2;5HPIP_NO_CACHE_DIR=1[?25l[?12l[?25h7[2;29r8M[1;32r[2;5HPYTHONUNBUFFERED=1 \[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HENV PYTHONDONTWRITEBYTECODE=1 \[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[?25l[?12l[?25h7[2;30r8M[1;32r[2;1HFROM python:3.12-slim AS base[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[31;17H            (B[0;7mM-D(B[m DOS Format[14X[31;57H(B[0;7mM-A(B[m Append        [81G    (B[0;7mM-B(B[m Backup File     [31;113H(B[0;7m^T(B[m Browse[K[32;2H(B[0;7mC(B[m Cancel[17G            (B[0;7mM-M(B[m Mac Format[49G        (B[0;7mM-P(B[m Prepend       [81G    (B[0;7m^Q(B[m Discard buffer[K[31;122H[A(B[0;7mWrite to File [DOS Format]: Dockerfile                                                                                                          [30;39H(B[m[?12l[?25h[?25l[30;65H[1K (B[0;7m[ Writing... ](B[m[K[1;82H(B[0;7m [143G(B[m[30;64H(B[0;7m[ Wrote 36 lines ](B[m[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut          (B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[32;2H(B[0;7mX(B[m Exit  [17G(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste        (B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[32;129H(B[0;7m^B(B[m Where Was[?12l[?25h[2d[?25l[30d[J[32d[?12l[?25h[32;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnano k8s/namespace.yaml[27mnano k8s/namespace.yaml
+[?2004l[?2004h[?1049h[22;0;0t[1;32r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[30;66H(B[0;7m[ Reading... ](B[m[30;50H(B[0;7m[ Read 120 lines (converted from DOS format) ](B[m[H(B[0;7m  GNU nano 8.7.1                                                  k8s/namespace.yaml                                                            [1;143H(B[m[31d(B[0;7m^G(B[m Help[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[32d(B[0;7m^X(B[m Exit[32;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[32;129H(B[0;7m^B(B[m Where Was[2d[92mapiVersion[39m: (B[mv1[3d[92mkind[39m: (B[mNamespace[4d[92mmetadata[39m:[5;3H[92mname[39m: (B[magriconnect[6;3H[92mlabels[39m:[7;5H[92mapp.kubernetes.io/part-of[39m: (B[magriconnect[8d(B[0;1m[38;5;38m---[9d(B[0m[92mapiVersion[39m: (B[mv1[10d[92mkind[39m: (B[mConfigMap[11d[92mmetadata[39m:[12;3H[92mname[39m: (B[magriconnect-config[13;3H[92mnamespace[39m: (B[magriconnect[14d[92mdata[39m:[15;3H[92mPORT[39m: [95m"8080"[16;3H[92mAPP_ENV[39m: [95m"production"[17d(B[0;1m[38;5;38m---[18d(B[0m[92mapiVersion[39m: (B[mapps/v1[19d[92mkind[39m: (B[mDeployment[20d[92mmetadata[39m:[21;3H[92mname[39m: (B[magriconnect-api[22;3H[92mnamespace[39m: (B[magriconnect[23;3H[92mlabels[39m:[24;5H[92mapp.kubernetes.io/name[39m: (B[magriconnect-api[25d[92mspec[39m:[26;3H[92mreplicas[39m: [95m2[27;3H[92mselector[39m:[28;5H[92mmatchLabels[39m:[29;7H[92mapp.kubernetes.io/name[39m: (B[magriconnect-api[2d[?12l[?25h[?25l[1;86H(B[0;7m*[143G(B[m[2;30r[30;1H
+[1;32r[29;3H[92mtemplate[39m:(B[m[K[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;5H[92mmetadata[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mlabels[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;9H[92mapp.kubernetes.io/name[39m: (B[magriconnect-api[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;5H[92mspec[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mautomountServiceAccountToken[39m: [95mfalse[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92msecurityContext[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;9H[92mrunAsNonRoot[39m: [95mtrue[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;9H[92mrunAsUser[39m: [95m10001[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;9H[92mrunAsGroup[39m: [95m10001[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;9H[92mseccompProfile[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mtype[39m: (B[mRuntimeDefault[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mcontainers[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;8H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mapi[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mimage[39m: (B[magriconnect-api:local[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mimagePullPolicy[39m: (B[mIfNotPresent[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mports[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mhttp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mcontainerPort[39m: [95m8080[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mprotocol[39m: (B[mTCP[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92menvFrom[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mconfigMapRef[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;17H[92mname[39m: (B[magriconnect-config[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92menv[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mAGRI_API_KEY[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mvalueFrom[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;17H[92msecretKeyRef[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;19H[92mname[39m: (B[magriconnect-api-secret[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;19H[92mkey[39m: (B[mapi-key[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;19H[92moptional[39m: [95mfalse[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mPOD_NAME[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mvalueFrom[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;17H[92mfieldRef[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;19H[92mfieldPath[39m: (B[mmetadata.name[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mNODE_NAME[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mvalueFrom[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;17H[92mfieldRef[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;19H[92mfieldPath[39m: (B[mspec.nodeName[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mreadinessProbe[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mhttpGet[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mpath[39m: (B[m/health[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mport[39m: (B[mhttp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92minitialDelaySeconds[39m: [95m2[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mperiodSeconds[39m: [95m5[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mtimeoutSeconds[39m: [95m2[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mfailureThreshold[39m: [95m3[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mlivenessProbe[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mhttpGet[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mpath[39m: (B[m/health[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mport[39m: (B[mhttp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92minitialDelaySeconds[39m: [95m10[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mperiodSeconds[39m: [95m10[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mtimeoutSeconds[39m: [95m2[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mfailureThreshold[39m: [95m3[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mresources[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mrequests[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mcpu[39m: (B[m100m[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mmemory[39m: (B[m96Mi[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mlimits[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mcpu[39m: (B[m500m[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mmemory[39m: (B[m256Mi[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92msecurityContext[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mallowPrivilegeEscalation[39m: [95mfalse[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mreadOnlyRootFilesystem[39m: [95mtrue[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mcapabilities[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mdrop[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;16H(B[0;1m[33m[1K - [39m(B[mALL[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92mvolumeMounts[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mtmp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;15H[92mmountPath[39m: (B[m/tmp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mvolumes[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;8H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mtmp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;11H[92memptyDir[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92mmedium[39m: (B[mMemory[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;13H[92msizeLimit[39m: (B[m16Mi[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H(B[0;1m[38;5;38m---[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H[92mapiVersion[39m: (B[mv1[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H[92mkind[39m: (B[mService[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H[92mmetadata[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mname[39m: (B[magriconnect-api[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mnamespace[39m: (B[magriconnect[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mlabels[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;5H[92mapp.kubernetes.io/name[39m: (B[magriconnect-api[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H[92mspec[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mtype[39m: (B[mClusterIP[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mselector[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;5H[92mapp.kubernetes.io/name[39m: (B[magriconnect-api[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;3H[92mports[39m:[2d(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;1H(B[0;1m[33m    - (B[0m[92mname[39m: (B[mhttp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mport[39m: [95m80[2d[39m(B[m[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mtargetPort[39m: (B[mhttp[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[29;7H[92mprotocol[39m: (B[mTCP[2d[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[2;30r[30;1H
+[1;32r[2;1H[?12l[?25h[?25l[K[?12l[?25h[?25l[30;63H(B[0;7m[ Nothing was cut ](B[m[?12l[?25h[2d[?25l[92mapiVersion[39m: (B[mv1[3d[92mkind[39m: (B[mService[4d[92mmetadata[39m:[5;3H[92mname[39m: (B[magriconnect-api[6;3H[92mnamespace[39m: (B[magriconnect[7d[92mspec[39m:[8;3H[92mtype[39m: (B[mClusterIP[9;3H[92mselector[39m:[10;5H[92mapp[39m: (B[magriconnect-api[11;3H[92mports[39m:[12d(B[0;1m[33m    - (B[0m[92mname[39m: (B[mhttp[13;7H[92mport[39m: [95m80[14;7H[92mtargetPort[39m: (B[mhttp[15;7H[92mprotocol[39m: (B[mTCP[30d[K[16d[?12l[?25h[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h7[2;30r8M[1;32r[2;1H(B[0;1m[38;5;38m---[39m(B[m[?25l[?12l[?25h7[2;30r8M[1;32r[2;13H[92mclaimName[39m: (B[magriconnect-data[?25l[?12l[?25h7[2;30r8M[1;32r[2;11H[92mpersistentVolumeClaim[39m:(B[m[?25l[?12l[?25h7[2;30r8M[1;32r[2;8H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mdatabase[?25l[?12l[?25h7[2;30r8M[1;32r[2;13H[92msizeLimit[39m: (B[m16Mi[?25l[?12l[?25h7[2;30r8M[1;32r[2;13H[92mmedium[39m: (B[mMemory[?25l[?12l[?25h7[2;30r8M[1;32r[2;11H[92memptyDir[39m:(B[m[?25l[?12l[?25h7[2;30r8M[1;32r[2;8H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mtmp[?25l[?12l[?25h7[2;30r8M[1;32r[2;7H[92mvolumes[39m:(B[m[?25l[?12l[?25h7[2;30r8M[1;32r[2;15H[92mmountPath[39m: (B[m/data[?25l[?12l[?25h7[2;30r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mdatabase[?25l[?12l[?25h7[2;30r8M[1;32r[2;15H[92mmountPath[39m: (B[m/tmp[?25l[?12l[?25h7[2;30r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mtmp[?25l[?12l[?25h7[2;30r8M[1;32r[2;11H[92mvolumeMounts[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;16H(B[0;1m[33m[1K - [39m(B[mALL[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mdrop[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mcapabilities[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mreadOnlyRootFilesystem[39m: [95mtrue[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mallowPrivilegeEscalation[39m: [95mfalse[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92msecurityContext[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mmemory[39m: (B[m256Mi[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mcpu[39m: (B[m500m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mlimits[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mmemory[39m: (B[m96Mi[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mcpu[39m: (B[m100m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mrequests[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mresources[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mperiodSeconds[39m: [95m10[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92minitialDelaySeconds[39m: [95m15[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mport[39m: (B[mhttp[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mpath[39m: (B[m/health[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mhttpGet[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mlivenessProbe[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mperiodSeconds[39m: [95m5[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92minitialDelaySeconds[39m: [95m5[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mport[39m: (B[mhttp[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mpath[39m: (B[m/health[?25l[?12l[?25h7[2;29r8M[1;32r[2;13H[92mhttpGet[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mreadinessProbe[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mfieldPath[39m: (B[mspec.nodeName[?25l[?12l[?25h7[2;29r8M[1;32r[2;17H[92mfieldRef[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mvalueFrom[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mNODE_NAME[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mfieldPath[39m: (B[mmetadata.name[?25l[?12l[?25h7[2;29r8M[1;32r[2;17H[92mfieldRef[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mvalueFrom[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mPOD_NAME[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mkey[39m: (B[msession-secret[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mname[39m: (B[magriconnect-api-secret[?25l[?12l[?25h7[2;29r8M[1;32r[2;17H[92msecretKeyRef[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mvalueFrom[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mAGRI_SESSION_SECRET[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mkey[39m: (B[mapi-key[?25l[?12l[?25h7[2;29r8M[1;32r[2;19H[92mname[39m: (B[magriconnect-api-secret[?25l[?12l[?25h7[2;29r8M[1;32r[2;17H[92msecretKeyRef[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mvalueFrom[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mAGRI_API_KEY[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92menv[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;17H[92mname[39m: (B[magriconnect-config[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mconfigMapRef[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92menvFrom[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;15H[92mcontainerPort[39m: [95m8080[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;12H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mhttp[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mports[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mimagePullPolicy[39m: (B[mIfNotPresent[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mimage[39m: (B[magriconnect-api:local[?25l[?12l[?25h7[2;29r8M[1;32r[2;8H(B[0;1m[33m[1K - (B[0m[92mname[39m: (B[mapi[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92mcontainers[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;11H[92mtype[39m: (B[mRuntimeDefault[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mseccompProfile[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mfsGroup[39m: [95m10001[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mrunAsGroup[39m: [95m10001[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mrunAsUser[39m: [95m10001[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mrunAsNonRoot[39m: [95mtrue[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92msecurityContext[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92mautomountServiceAccountToken[39m: [95mfalse[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;5H[92mspec[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;9H[92mapp[39m: (B[magriconnect-api[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92mlabels[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;5H[92mmetadata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mtemplate[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92mapp[39m: (B[magriconnect-api[?25l[?12l[?25h7[2;29r8M[1;32r[2;5H[92mmatchLabels[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mselector[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mreplicas[39m: [95m1[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mspec[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mnamespace[39m: (B[magriconnect[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mname[39m: (B[magriconnect-api[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mmetadata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mkind[39m: (B[mDeployment[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mapiVersion[39m: (B[mapps/v1[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H(B[0;1m[38;5;38m---[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;7H[92mstorage[39m: (B[m1Gi[?25l[?12l[?25h7[2;29r8M[1;32r[2;5H[92mrequests[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mresources[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H(B[0;1m[33m    - [39m(B[mReadWriteOnce[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92maccessModes[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mspec[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mnamespace[39m: (B[magriconnect[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mname[39m: (B[magriconnect-data[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mmetadata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mkind[39m: (B[mPersistentVolumeClaim[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mapiVersion[39m: (B[mv1[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H(B[0;1m[38;5;38m---[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mAPP_ENV[39m: [95m"production"[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mPORT[39m: [95m"8080"[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mdata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mnamespace[39m: (B[magriconnect[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mname[39m: (B[magriconnect-config[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mmetadata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mkind[39m: (B[mConfigMap[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mapiVersion[39m: (B[mv1[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H(B[0;1m[38;5;38m---[39m(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;3H[92mname[39m: (B[magriconnect[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mmetadata[39m:(B[m[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mkind[39m: (B[mNamespace[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[92mapiVersion[39m: (B[mv1[?25l[?12l[?25h7[2;29r8M[1;32r[2;1H[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[31;17H            (B[0;7mM-D(B[m DOS Format[14X[31;57H(B[0;7mM-A(B[m Append        [81G    (B[0;7mM-B(B[m Backup File     [31;113H(B[0;7m^T(B[m Browse[K[32;2H(B[0;7mC(B[m Cancel[17G            (B[0;7mM-M(B[m Mac Format[49G        (B[0;7mM-P(B[m Prepend       [81G    (B[0;7m^Q(B[m Discard buffer[K[31;122H[A(B[0;7mWrite to File [DOS Format]: k8s/namespace.yaml                                                                                                  [30;47H(B[m[?12l[?25h[?25l[30;65H[1K (B[0;7m[ Writing... ](B[m[K[1;86H(B[0;7m [143G(B[m[30;63H(B[0;7m[ Wrote 132 lines ](B[m[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut          (B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[32;2H(B[0;7mX(B[m Exit  [17G(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste        (B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[32;129H(B[0;7m^B(B[m Where Was[?12l[?25h[2d[?25l[30d[J[32d[?12l[?25h[32;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -i http://127.0.0.1:8080/health[27mcurl -i http://127.0.0.1:8080/health
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -sS -o /dev/null -w 'home HTTP %{http_code}\n' http://127.0.0.1:8080/[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -sS -o /dev/null -w 'home HTTP %{http_code}\n' http://127.0.0.1:8080/
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+home HTTP 000
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -sS -o /dev/null -w 'register HTTP %{http_code}\n' http://127.0.0.1:8080/register[27m
+[7mcurl -sS -o /dev/null -w 'login HTTP %{http_code}\n' http://127.0.0.1:8080/login[27m[Acurl -sS -o /dev/null -w 'register HTTP %{http_code}\n' http://127.0.0.1:8080/register
+curl -sS -o /dev/null -w 'login HTTP %{http_code}\n' http://127.0.0.1:8080/login
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+register HTTP 000
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+login HTTP 000
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -i http://127.0.0.1:8080/api/produce[27m
+[7mcurl -i 'http://127.0.0.1:8080/api/produce?cooperative=Huye'[27m
+[7mcurl -i http://127.0.0.1:8080/api/produce/PRD-001[27m[A[Acurl -i http://127.0.0.1:8080/api/produce
+curl -i 'http://127.0.0.1:8080/api/produce?cooperative=Huye'
+curl -i http://127.0.0.1:8080/api/produce/PRD-001
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -i http://127.0.0.1:8080/health[27mcurl -i http://127.0.0.1:8080/health
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 1 ms: Could not connect to server
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -i http://127.0.0.1:8080/[27mcurl -i http://127.0.0.1:8080/
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -sS -o /dev/null -w 'unauthorized order HTTP %{http_code}\n' \[27m
+[7m  -H 'Content-Type: application/json' \[27m
+[7m  -d '{"product_id":"PRD-001","quantity":1}' \[27m
+[7m  http://127.0.0.1:8080/api/order[27m[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ curl -sS -o /dev/null -w 'unauthorized order HTTP %{http_code}\n' \
+  -H 'Content-Type: application/json' \
+  -d '{"product_id":"PRD-001","quantity":1}' \
+  http://127.0.0.1:8080/api/order
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+unauthorized order HTTP 000
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m./scripts/network-check.sh[27m
+[7m"$HOME/.venvs/agriconnect/bin/python" scripts/perf-smoke.py[27m[A./scripts/network-check.sh
+"$HOME/.venvs/agriconnect/bin/python" scripts/perf-smoke.py
+[?2004lbash: ./scripts/network-check.sh: Permission denied
+Traceback (most recent call last):
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1321[0m, in [35mdo_open[0m
+    [31mh.request[0m[1;31m(req.get_method(), req.selector, req.data, headers,[0m
+    [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+              [1;31mencode_chunked=req.has_header('Transfer-encoding'))[0m
+              [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1367[0m, in [35mrequest[0m
+    [31mself._send_request[0m[1;31m(method, url, body, headers, encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1413[0m, in [35m_send_request[0m
+    [31mself.endheaders[0m[1;31m(body, encode_chunked=encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1362[0m, in [35mendheaders[0m
+    [31mself._send_output[0m[1;31m(message_body, encode_chunked=encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1122[0m, in [35m_send_output[0m
+    [31mself.send[0m[1;31m(msg)[0m
+    [31m~~~~~~~~~[0m[1;31m^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1066[0m, in [35msend[0m
+    [31mself.connect[0m[1;31m()[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1032[0m, in [35mconnect[0m
+    self.sock = [31mself._create_connection[0m[1;31m([0m
+                [31m~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^[0m
+        [1;31m(self.host,self.port), self.timeout, self.source_address)[0m
+        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/socket.py"[0m, line [35m870[0m, in [35mcreate_connection[0m
+    raise exceptions[0]
+  File [35m"/usr/lib/python3.14/socket.py"[0m, line [35m855[0m, in [35mcreate_connection[0m
+    [31msock.connect[0m[1;31m(sa)[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^^^[0m
+[1;35mConnectionRefusedError[0m: [35m[Errno 111] Connection refused[0m
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File [35m"/home/promesse/agriconnect/scripts/perf-smoke.py"[0m, line [35m25[0m, in [35m<module>[0m
+    timings = list(executor.map(sample, range(REQUESTS)))
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m639[0m, in [35mresult_iterator[0m
+    yield [31m_result_or_cancel[0m[1;31m(fs.pop())[0m
+          [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m311[0m, in [35m_result_or_cancel[0m
+    return [31mfut.result[0m[1;31m(timeout)[0m
+           [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m450[0m, in [35mresult[0m
+    return [31mself.__get_result[0m[1;31m()[0m
+           [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m395[0m, in [35m__get_result[0m
+    raise self._exception
+  File [35m"/usr/lib/python3.14/concurrent/futures/thread.py"[0m, line [35m86[0m, in [35mrun[0m
+    result = ctx.run(self.task)
+  File [35m"/usr/lib/python3.14/concurrent/futures/thread.py"[0m, line [35m73[0m, in [35mrun[0m
+    return fn(*args, **kwargs)
+  File [35m"/home/promesse/agriconnect/scripts/perf-smoke.py"[0m, line [35m17[0m, in [35msample[0m
+    with [31murlopen[0m[1;31m(URL, timeout=5)[0m as response:
+         [31m~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m187[0m, in [35murlopen[0m
+    return [31mopener.open[0m[1;31m(url, data, timeout)[0m
+           [31m~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m487[0m, in [35mopen[0m
+    response = self._open(req, data)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m504[0m, in [35m_open[0m
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m464[0m, in [35m_call_chain[0m
+    result = func(*args)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1350[0m, in [35mhttp_open[0m
+    return [31mself.do_open[0m[1;31m(http.client.HTTPConnection, req)[0m
+           [31m~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1324[0m, in [35mdo_open[0m
+    raise URLError(err)
+[1;35murllib.error.URLError[0m: [35m<urlopen error [Errno 111] Connection refused>[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m./scripts/network-check.sh[27m./scripts/network-check.sh
+[?2004lbash: ./scripts/network-check.sh: Permission denied
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m"$HOME/.venvs/agriconnect/bin/python" scripts/perf-smoke.py[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C"$HOME/.venvs/agriconnect/bin/python" scripts/perf-smoke.py
+[?2004lTraceback (most recent call last):
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1321[0m, in [35mdo_open[0m
+    [31mh.request[0m[1;31m(req.get_method(), req.selector, req.data, headers,[0m
+    [31m~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+              [1;31mencode_chunked=req.has_header('Transfer-encoding'))[0m
+              [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1367[0m, in [35mrequest[0m
+    [31mself._send_request[0m[1;31m(method, url, body, headers, encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1413[0m, in [35m_send_request[0m
+    [31mself.endheaders[0m[1;31m(body, encode_chunked=encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1362[0m, in [35mendheaders[0m
+    [31mself._send_output[0m[1;31m(message_body, encode_chunked=encode_chunked)[0m
+    [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1122[0m, in [35m_send_output[0m
+    [31mself.send[0m[1;31m(msg)[0m
+    [31m~~~~~~~~~[0m[1;31m^^^^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1066[0m, in [35msend[0m
+    [31mself.connect[0m[1;31m()[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/usr/lib/python3.14/http/client.py"[0m, line [35m1032[0m, in [35mconnect[0m
+    self.sock = [31mself._create_connection[0m[1;31m([0m
+                [31m~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^[0m
+        [1;31m(self.host,self.port), self.timeout, self.source_address)[0m
+        [1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/socket.py"[0m, line [35m870[0m, in [35mcreate_connection[0m
+    raise exceptions[0]
+  File [35m"/usr/lib/python3.14/socket.py"[0m, line [35m855[0m, in [35mcreate_connection[0m
+    [31msock.connect[0m[1;31m(sa)[0m
+    [31m~~~~~~~~~~~~[0m[1;31m^^^^[0m
+[1;35mConnectionRefusedError[0m: [35m[Errno 111] Connection refused[0m
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File [35m"/home/promesse/agriconnect/scripts/perf-smoke.py"[0m, line [35m25[0m, in [35m<module>[0m
+    timings = list(executor.map(sample, range(REQUESTS)))
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m639[0m, in [35mresult_iterator[0m
+    yield [31m_result_or_cancel[0m[1;31m(fs.pop())[0m
+          [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m311[0m, in [35m_result_or_cancel[0m
+    return [31mfut.result[0m[1;31m(timeout)[0m
+           [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m450[0m, in [35mresult[0m
+    return [31mself.__get_result[0m[1;31m()[0m
+           [31m~~~~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/usr/lib/python3.14/concurrent/futures/_base.py"[0m, line [35m395[0m, in [35m__get_result[0m
+    raise self._exception
+  File [35m"/usr/lib/python3.14/concurrent/futures/thread.py"[0m, line [35m86[0m, in [35mrun[0m
+    result = ctx.run(self.task)
+  File [35m"/usr/lib/python3.14/concurrent/futures/thread.py"[0m, line [35m73[0m, in [35mrun[0m
+    return fn(*args, **kwargs)
+  File [35m"/home/promesse/agriconnect/scripts/perf-smoke.py"[0m, line [35m17[0m, in [35msample[0m
+    with [31murlopen[0m[1;31m(URL, timeout=5)[0m as response:
+         [31m~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m187[0m, in [35murlopen[0m
+    return [31mopener.open[0m[1;31m(url, data, timeout)[0m
+           [31m~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m487[0m, in [35mopen[0m
+    response = self._open(req, data)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m504[0m, in [35m_open[0m
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m464[0m, in [35m_call_chain[0m
+    result = func(*args)
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1350[0m, in [35mhttp_open[0m
+    return [31mself.do_open[0m[1;31m(http.client.HTTPConnection, req)[0m
+           [31m~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  File [35m"/usr/lib/python3.14/urllib/request.py"[0m, line [35m1324[0m, in [35mdo_open[0m
+    raise URLError(err)
+[1;35murllib.error.URLError[0m: [35m<urlopen error [Errno 111] Connection refused>[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo apt update[27msudo apt update
+[?2004l[sudo: authenticate] Password: **********          *********         
+[33m0% [Working][0m[33m0% [Connecting to download.docker.com (3.164.195.100)] [Connecting to archive.ubuntu.com] [Connecting to security.ubuntu.com][0m                                                                                                                             Hit:1 https://download.docker.com/linux/ubuntu resolute InRelease
+[33m                                                                                                                             0% [Connecting to archive.ubuntu.com] [Connecting to security.ubuntu.com][0m[33m0% [Connecting to archive.ubuntu.com] [Connecting to security.ubuntu.com][0m[33m0% [Connecting to archive.ubuntu.com (185.125.190.81)] [Connecting to security.ubuntu.com (91.189.92.22)][0m                                                                                                         Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+[33m                                                                                                         0% [Waiting for headers][0m                        Hit:3 http://security.ubuntu.com/ubuntu resolute-security InRelease
+[33m0% [Waiting for headers][0m[33m0% [Waiting for headers][0m[33m0% [Waiting for headers][0m                        Hit:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+[33m                        0% [Working][0m[33m0% [Waiting for headers][0m                        Hit:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+[33m                        0% [Working][0m[33m20% [Working][0m             Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 0%Reading package lists... 4%Reading package lists... 4%Reading package lists... 6%Reading package lists... 6%Reading package lists... 18%Reading package lists... 33%Reading package lists... 48%Reading package lists... 55%Reading package lists... 55%Reading package lists... 69%Reading package lists... 76%Reading package lists... 76%Reading package lists... 77%Reading package lists... 77%Reading package lists... 77%Reading package lists... 77%Reading package lists... 78%Reading package lists... 78%Reading package lists... 78%Reading package lists... 78%Reading package lists... 82%Reading package lists... 82%Reading package lists... 83%Reading package lists... 83%Reading package lists... 85%Reading package lists... 85%Reading package lists... 85%Reading package lists... 85%Reading package lists... 88%Reading package lists... 88%Reading package lists... 89%Reading package lists... 89%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 90%Reading package lists... 92%Reading package lists... 92%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 94%Reading package lists... 95%Reading package lists... 95%Reading package lists... 97%Reading package lists... 97%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%Reading package lists... 99%                             Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                [1m91 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[0m[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo apt install -y python3 python3-venv python3-pip openssl[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo apt install -y python3 python3-venv python3-pip openssl
+[?2004lReading package lists... 0%Reading package lists... 100%                              Building dependency tree... 0%Building dependency tree... 0%Building dependency tree... 50%Building dependency tree... 50%                                Reading state information... 0%Reading state information... 0%                                python3 is already the newest version (3.14.3-0ubuntu2).
+python3-venv is already the newest version (3.14.3-0ubuntu2).
+python3-pip is already the newest version (25.1.1+dfsg-1ubuntu2).
+openssl is already the newest version (3.5.5-1ubuntu3.8).
+Solving dependencies... 0%Solving dependencies... 10%                            The following packages were automatically installed and are no longer required:
+  bridge-utils  dns-root-data  dnsmasq-base  pigz  ubuntu-fan
+Use 'sudo apt autoremove' to remove them.
+
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 91
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgetent group agriconnect >/dev/null || sudo groupadd --system agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgetent group agriconnect >/dev/null || sudo groupadd --system agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mid agriconnect >/dev/null 2>&1 || \[27mid agriconnect >/dev/null 2>&1 || \
+[?2004l[?2004h> ^C[?2004l[?2004h[?2004l
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m  sudo useradd --system --gid agriconnect --home-dir /var/lib/agriconnect \[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C  sudo useradd --system --gid agriconnect --home-dir /var/lib/agriconnect \
+[?2004l[?2004h> ^C[?2004l[?2004h[?2004l
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo install -d -o root -g agriconnect -m 0750 /opt/agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo install -d -o root -g agriconnect -m 0750 /opt/agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo install -d -o root -g agriconnect -m 0750 /etc/agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo install -d -o root -g agriconnect -m 0750 /etc/agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo install -d -o agriconnect -g agriconnect -m 0750 /var/lib/agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo install -d -o agriconnect -g agriconnect -m 0750 /var/lib/agriconnect
+[?2004linstall: invalid user: 'agriconnect'
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo cp -a app.py requirements.txt templates static /opt/agriconnect/[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo cp -a app.py requirements.txt templates static /opt/agriconnect/
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chown -R root:agriconnect /opt/agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chown -R root:agriconnect /opt/agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo find /opt/agriconnect -type d -exec chmod 0750 {} +[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo find /opt/agriconnect -type d -exec chmod 0750 {} +
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo find /opt/agriconnect -type f -exec chmod 0640 {} +[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo find /opt/agriconnect -type f -exec chmod 0640 {} +
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo python3 -m venv /opt/agriconnect/venv[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo python3 -m venv /opt/agriconnect/venv
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo /opt/agriconnect/venv/bin/pip install \[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo /opt/agriconnect/venv/bin/pip install \
+[?2004l[?2004h> ^C[?2004l[?2004h[?2004l
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo /opt/agriconnect/venv/bin/pip install \[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo /opt/agriconnect/venv/bin/pip install \[K
+[?2004l[31mERROR: You must give at least one requirement to install (see "pip help install")[0m[31m
+[0m[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo /opt/agriconnect/venv/bin/pip install \[27m
+[7m  --requirement /opt/agriconnect/requirements.txt[27m[Asudo /opt/agriconnect/venv/bin/pip install \
+  --requirement /opt/agriconnect/requirements.txt
+[?2004lCollecting blinker==1.9.0 (from -r /opt/agriconnect/requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click==8.5.1 (from -r /opt/agriconnect/requirements.txt (line 2))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting Flask==3.1.2 (from -r /opt/agriconnect/requirements.txt (line 3))
+  Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==23.0.0 (from -r /opt/agriconnect/requirements.txt (line 4))
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting itsdangerous==2.2.0 (from -r /opt/agriconnect/requirements.txt (line 5))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting Jinja2==3.1.6 (from -r /opt/agriconnect/requirements.txt (line 6))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r /opt/agriconnect/requirements.txt (line 7))
+  Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting packaging==26.4 (from -r /opt/agriconnect/requirements.txt (line 8))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting Werkzeug==3.1.9 (from -r /opt/agriconnect/requirements.txt (line 9))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, Flask
+[?25l[2K   [38;5;197m━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m2/9[0m [itsdangerous][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━[0m [32m5/9[0m [Werkzeug][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━[0m [32m6/9[0m [Jinja2][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━[0m [32m7/9[0m [gunicorn][2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━[0m [32m8/9[0m [Flask][2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m9/9[0m [Flask]
+[?25h[1A[2KSuccessfully installed Flask-3.1.2 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chown -R root:agriconnect /opt/agriconnect/venv[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chown -R root:agriconnect /opt/agriconnect/venv
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chmod -R g+rX /opt/agriconnect/venv[27msudo chmod -R g+rX /opt/agriconnect/venv
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mAPI_KEY="$(openssl rand -hex 32)"[27mAPI_KEY="$(openssl rand -hex 32)"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chmod -R g+rX /opt/agriconnect/venv[27m
+
+[7mAPI_KEY="$(openssl rand -hex 32)"[27m
+[7mSESSION_SECRET="$(openssl rand -hex 32)"[27m
+[7mprintf 'AGRI_API_KEY=%s\nAGRI_SESSION_SECRET=%s\nAGRI_DATABASE_PATH=/var/lib/agriconnect/agriconnect.sqlite3\nAPP_ENV=production\nAGRI_SECURE_CO[27m[7mO[27m[7mKIE=false\n' \ [27m
+[7m  "$API_KEY" "$SESSION_SECRET" |[27m[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo chmod -R g+rX /opt/agriconnect/venv
+
+API_KEY="$(openssl rand -hex 32)"
+SESSION_SECRET="$(openssl rand -hex 32)"
+printf 'AGRI_API_KEY=%s\nAGRI_SESSION_SECRET=%s\nAGRI_DATABASE_PATH=/var/lib/agriconnect/agriconnect.sqlite3\nAPP_ENV=production\nAGRI_SECURE_COOKIE=false\n' \
+  "$API_KEY" "$SESSION_SECRET" |
+[?2004l[?2004h> ^C[?2004l[?2004h[?2004l
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chmod -R g+rX /opt/agriconnect/venv[27m
+
+[7mAPI_KEY="$(openssl rand -hex 32)"[27m
+[7mSESSION_SECRET="$(openssl rand -hex 32)"[27m
+[7mprintf 'AGRI_API_KEY=%s\nAGRI_SESSION_SECRET=%s\nAGRI_DATABASE_PATH=/var/lib/agriconnect/agriconnect.sqlite3\nAPP_ENV=production\nAGRI_SECURE_CO[27m[7mO[27m[7mKIE=false\n' \ [27m
+[7m  "$API_KEY" "$SESSION_SECRET"[27m[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo chmod -R g+rX /opt/agriconnect/venv
+
+API_KEY="$(openssl rand -hex 32)"
+SESSION_SECRET="$(openssl rand -hex 32)"
+printf 'AGRI_API_KEY=%s\nAGRI_SESSION_SECRET=%s\nAGRI_DATABASE_PATH=/var/lib/agriconnect/agriconnect.sqlite3\nAPP_ENV=production\nAGRI_SECURE_COOKIE=false\n' \
+  "$API_KEY" "$SESSION_SECRET"
+[?2004lAGRI_API_KEY=296c58568a8bc0dcdfb7d712f93b7cc3dbba3c200996904e3cc8ee3c70039f4e
+AGRI_SESSION_SECRET=f5f41215a0ce46c342b39d8b6ad448c8bb1e41d4dedc1fac858360905e533684
+AGRI_DATABASE_PATH=/var/lib/agriconnect/agriconnect.sqlite3
+APP_ENV=production
+AGRI_SECURE_COOKIE=false
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m  sudo tee /etc/agriconnect/agriconnect.env >/dev/null[27m
+[7munset API_KEY SESSION_SECRET[27m[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$   sudo tee /etc/agriconnect/agriconnect.env >/dev/null
+unset API_KEY SESSION_SECRET
+[?2004l^C
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7m  sudo tee /etc/agriconnect/agriconnect.env >/dev/null[27m
+[7munset API_KEY SESSION_SECRET[27m[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$   sudo tee /etc/agriconnect/agriconnect.env >/dev/null
+unset API_KEY SESSION_SECRET[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[1P[1P[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cll  
+[?2004l^C
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo tee /etc/agriconnect/agriconnect.env >/dev/null <<EOF[27m
+[7mAPI_KEY=my-secret-key[27m
+[7mSESSION_SECRET=my-session-secret[27m
+[7mEOF[27m[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo tee /etc/agriconnect/agriconnect.env >/dev/null <<EOF
+API_KEY=my-secret-key
+SESSION_SECRET=my-session-secret
+EOF
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chown root:agriconnect /etc/agriconnect/agriconnect.env[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chown root:agriconnect /etc/agriconnect/agriconnect.env
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo chmod 0640 /etc/agriconnect/agriconnect.env[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo chmod 0640 /etc/agriconnect/agriconnect.env
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo tee /etc/systemd/system/agriconnect.service >/dev/null <<'EOF'[27m
+[7m[Unit][27m
+[7mDescription=AgriConnect Rwanda marketplace[27m
+[7mAfter=network-online.target[27m
+[7mWants=network-online.target[27m
+
+[7m[Service][27m
+[7mType=simple[27m
+[7mUser=agriconnect[27m
+[7mGroup=agriconnect[27m
+[7mWorkingDirectory=/opt/agriconnect[27m
+[7mEnvironmentFile=/etc/agriconnect/agriconnect.env[27m
+[7mExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app[27m
+[7mRestart=on-failure[27m
+[7mRestartSec=3[27m
+[7mNoNewPrivileges=true[27m
+[7mPrivateTmp=true[27m
+[7mProtectSystem=strict[27m
+[7mProtectHome=true[27m
+[7mReadWritePaths=/var/lib/agriconnect[27m
+[7mUMask=0027[27m
+
+[7m[Install][27m
+[7mWantedBy=multi-user.target[27m
+[7mEOF[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo tee /etc/systemd/system/agriconnect.service >/dev/null <<'EOF'
+[Unit]
+Description=AgriConnect Rwanda marketplace
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agriconnect
+Group=agriconnect
+WorkingDirectory=/opt/agriconnect
+EnvironmentFile=/etc/agriconnect/agriconnect.env
+ExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/agriconnect
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
+EOF
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl daemon-reload[27m
+[7msudo systemctl enable --now agriconnect.service[27m
+[7msudo systemctl status agriconnect.service --no-pager[27m
+[7msudo journalctl -u agriconnect.service -n 30 --no-pager[27m
+[7mgetent passwd agriconnect[27m
+[7mgetent group agriconnect[27m[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo systemctl daemon-reload
+sudo systemctl enable --now agriconnect.service
+sudo systemctl status agriconnect.service --no-pager
+sudo journalctl -u agriconnect.service -n 30 --no-pager
+getent passwd agriconnect
+getent group agriconnect
+[?2004lCreated symlink '/etc/systemd/system/multi-user.target.wants/agriconnect.service' → '/etc/systemd/system/agriconnect.service'.
+● agriconnect.service - AgriConnect Rwanda marketplace
+     Loaded: loaded (]8;;file://DESKTOP-6F79AK4/etc/systemd/system/agriconnect.service\/etc/systemd/system/agriconnect.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-05 18:00:55 SAST; 27ms ago
+ Invocation: b899d234dbef48629cca274e7aad67bb
+    Process: 119324 ExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app [0;1;31m(code=exited, status=217/USER)[0m
+   Main PID: 119324 (code=exited, status=217/USER)
+   Mem peak: 1.7M
+        CPU: 30ms
+
+Dec 05 18:00:55 DESKTOP-6F79AK4 (gunicorn)[119324]: [0;1;31magriconnect.service: Failed at step USER spawning /opt/agriconnect/venv/bin/gunico… argument[0m
+Dec 05 18:00:55 DESKTOP-6F79AK4 systemd[1]: [0;1;39m[0;1;31m[0;1;39magriconnect.service: Main process exited, code=exited, status=217/USER[0m
+Dec 05 18:00:55 DESKTOP-6F79AK4 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185magriconnect.service: Failed with result 'exit-code'.[0m
+Hint: Some lines were ellipsized, use -l to show in full.
+Dec 05 18:00:55 DESKTOP-6F79AK4 systemd[1]: Started agriconnect.service - AgriConnect Rwanda marketplace.
+Dec 05 18:00:55 DESKTOP-6F79AK4 (gunicorn)[119324]: [0;1;31m[0;1;39m[0;1;31magriconnect.service: Failed to determine credentials for user 'agriconnect': Unknown user[0m
+Dec 05 18:00:55 DESKTOP-6F79AK4 (gunicorn)[119324]: [0;1;31m[0;1;39m[0;1;31magriconnect.service: Failed at step USER spawning /opt/agriconnect/venv/bin/gunicorn: Invalid argument[0m
+Dec 05 18:00:55 DESKTOP-6F79AK4 systemd[1]: [0;1;39m[0;1;31m[0;1;39magriconnect.service: Main process exited, code=exited, status=217/USER[0m
+Dec 05 18:00:55 DESKTOP-6F79AK4 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185magriconnect.service: Failed with result 'exit-code'.[0m
+agriconnect:x:986:
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl daemon-reload[27msudo systemctl daemon-reload
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl enable --now agriconnect.service[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo systemctl enable --now agriconnect.service
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl status agriconnect.service --no-pager[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo systemctl status agriconnect.service --no-pager
+[?2004l● agriconnect.service - AgriConnect Rwanda marketplace
+     Loaded: loaded (]8;;file://DESKTOP-6F79AK4/etc/systemd/system/agriconnect.service\/etc/systemd/system/agriconnect.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: activating (auto-restart) (Result: exit-code) since Sat 2026-12-05 18:01:15 SAST; 2s ago
+ Invocation: 74f972866d284917bfc82952f24e62b0
+    Process: 119456 ExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app [0;1;31m(code=exited, status=217/USER)[0m
+   Main PID: 119456 (code=exited, status=217/USER)
+   Mem peak: 1.7M
+        CPU: 8ms
+
+Dec 05 18:01:15 DESKTOP-6F79AK4 systemd[1]: [0;1;39m[0;1;31m[0;1;39magriconnect.service: Main process exited, code=exited, status=217/USER[0m
+Dec 05 18:01:15 DESKTOP-6F79AK4 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185magriconnect.service: Failed with result 'exit-code'.[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo cat /etc/systemd/system/agriconnect.service[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo cat /etc/systemd/system/agriconnect.service
+[?2004l[Unit]
+Description=AgriConnect Rwanda marketplace
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agriconnect
+Group=agriconnect
+WorkingDirectory=/opt/agriconnect
+EnvironmentFile=/etc/agriconnect/agriconnect.env
+ExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/agriconnect
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mid agriconnect[27mid agriconnect
+[?2004lid: 'agriconnect': no such user
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mls -ld /opt/agriconnect[27m
+[7mls -l /opt/agriconnect/venv/bin/gunicorn[27m[Als -ld /opt/agriconnect
+ls -l /opt/agriconnect/venv/bin/gunicorn
+[?2004ldrwxr-x--- 5 root agriconnect 4096 Dec  5 17:56 [0m[01;34m/opt/agriconnect[0m
+ls: cannot open file '/opt/agriconnect/venv/bin/gunicorn': Permission denied
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo cat /etc/systemd/system/agriconnect.service[27m
+[7mid agriconnect[27m
+[7mls -ld /opt/agriconnect[27m[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo cat /etc/systemd/system/agriconnect.service
+id agriconnect
+ls -ld /opt/agriconnect
+[?2004l[Unit]
+Description=AgriConnect Rwanda marketplace
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agriconnect
+Group=agriconnect
+WorkingDirectory=/opt/agriconnect
+EnvironmentFile=/etc/agriconnect/agriconnect.env
+ExecStart=/opt/agriconnect/venv/bin/gunicorn --workers 1 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/agriconnect
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
+id: 'agriconnect': no such user
+drwxr-x--- 5 root agriconnect 4096 Dec  5 17:56 [0m[01;34m/opt/agriconnect[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo useradd --system \[27m
+[7m  --gid agriconnect \[27m
+[7m  --no-create-home \[27m
+[7m  --shell /usr/sbin/nologin \[27m
+[7m  agriconnect[27m[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo useradd --system \
+  --gid agriconnect \
+  --no-create-home \
+  --shell /usr/sbin/nologin \
+  agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo mkdir -p /var/lib/agriconnect[27m
+[7msudo chown agriconnect:agriconnect /var/lib/agriconnect[27m
+[7msudo chmod 750 /var/lib/agriconnect[27m[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo mkdir -p /var/lib/agriconnect
+sudo chown agriconnect:agriconnect /var/lib/agriconnect
+sudo chmod 750 /var/lib/agriconnect
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mid agriconnect[27mid agriconnect
+[?2004luid=997(agriconnect) gid=986(agriconnect) groups=986(agriconnect)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo ls -l /opt/agriconnect/venv/bin/gunicorn[27m
+[7msudo ls -l /etc/agriconnect/agriconnect.env[27m[Asudo ls -l /opt/agriconnect/venv/bin/gunicorn
+sudo ls -l /etc/agriconnect/agriconnect.env
+[?2004l-rwxr-xr-x 1 root agriconnect 234 Dec  5 17:57 /opt/agriconnect/venv/bin/gunicorn
+-rw-r----- 1 root agriconnect 55 Dec  5 17:59 /etc/agriconnect/agriconnect.env
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl daemon-reload[27m
+[7msudo systemctl restart agriconnect.service[27m
+[7msudo systemctl status agriconnect.service --no-pager[27m[A[Asudo systemctl daemon-reload
+sudo systemctl restart agriconnect.service
+sudo systemctl status agriconnect.service --no-pager
+[?2004l[0;1;32m●[0m agriconnect.service - AgriConnect Rwanda marketplace
+     Loaded: loaded (]8;;file://DESKTOP-6F79AK4/etc/systemd/system/agriconnect.service\/etc/systemd/system/agriconnect.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Sat 2026-12-05 18:03:06 SAST; 28ms ago
+ Invocation: 7989ff0a0d5046f8953871bdf3bf2795
+   Main PID: 119589 ((gunicorn))
+      Tasks: 1[0;38:5:245m (limit: 4523)[0m
+     Memory: 1.7M (peak: 1.7M)
+        CPU: 8ms
+     CGroup: /system.slice/agriconnect.service
+             └─[0;38:5:245m119589 "(gunicorn)"[0m
+
+Dec 05 18:03:06 DESKTOP-6F79AK4 systemd[1]: Started agriconnect.service - AgriConnect Rwanda marketplace.
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo journalctl -u agriconnect.service -n 30 --no-pager[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo journalctl -u agriconnect.service -n 30 --no-pager
+[?2004lDec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     self.callable = self.load()
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:                     ~~~~~~~~~^^
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/opt/agriconnect/venv/lib/python3.14/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     return self.load_wsgiapp()
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:            ~~~~~~~~~~~~~~~~~^^
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/opt/agriconnect/venv/lib/python3.14/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     return util.import_app(self.app_uri)
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/opt/agriconnect/venv/lib/python3.14/site-packages/gunicorn/util.py", line 370, in import_app
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     mod = importlib.import_module(module)
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/usr/lib/python3.14/importlib/__init__.py", line 88, in import_module
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     return _bootstrap._gcd_import(name[level:], package, level)
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/opt/agriconnect/app.py", line 801, in <module>
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     app = create_app()
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:   File "/opt/agriconnect/app.py", line 226, in create_app
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]:     raise RuntimeError("AGRI_API_KEY must be configured; refusing to start without it")
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]: RuntimeError: AGRI_API_KEY must be configured; refusing to start without it
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119641]: [2026-12-05 18:03:40 +0200] [119641] [INFO] Worker exiting (pid: 119641)
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119640]: [2026-12-05 18:03:40 +0200] [119640] [ERROR] Worker (pid:119641) exited with code 3
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119640]: [2026-12-05 18:03:40 +0200] [119640] [ERROR] Shutting down: Master
+Dec 05 18:03:40 DESKTOP-6F79AK4 gunicorn[119640]: [2026-12-05 18:03:40 +0200] [119640] [ERROR] Reason: Worker failed to boot.
+Dec 05 18:03:40 DESKTOP-6F79AK4 systemd[1]: [0;1;39m[0;1;31m[0;1;39magriconnect.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED[0m
+Dec 05 18:03:40 DESKTOP-6F79AK4 systemd[1]: [0;1;38:5:185m[0;1;39m[0;1;38:5:185magriconnect.service: Failed with result 'exit-code'.[0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgetent passwd agriconnect[27mgetent passwd agriconnect
+[?2004lagriconnect:x:997:986::/home/agriconnect:/usr/sbin/nologin
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgetent group agriconnect[27mgetent group agriconnect
+[?2004lagriconnect:x:986:
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnamei -l /opt/agriconnect/app.py[27mnamei -l /opt/agriconnect/app.py
+[?2004lf: /opt/agriconnect/app.py
+drwxr-xr-x root root        /
+drwxr-xr-x root root        opt
+drwxr-x--- root agriconnect agriconnect
+                             app.py - Permission denied
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mstat -c '%A %U:%G %n' /opt/agriconnect /etc/agriconnect /var/lib/agriconnect[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cstat -c '%A %U:%G %n' /opt/agriconnect /etc/agriconnect /var/lib/agriconnect
+[?2004ldrwxr-x--- root:agriconnect /opt/agriconnect
+drwxr-x--- root:agriconnect /etc/agriconnect
+drwxr-x--- agriconnect:agriconnect /var/lib/agriconnect
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip -brief link[27mip -brief link
+[?2004l[1;36mlo               [0mUNKNOWN        [1;33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[1;36meth0             [0m[1;32mUP             [0m[1;33m00:15:5d:a9:6b:de [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip -brief address[27mip -brief address
+[?2004l[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;35m10.255.255.254[0m/32 [1;94m::1[0m/128 
+[1;36meth0             [0m[1;32mUP             [0m[1;35m172.20.149.160[0m/20 [1;94mfe80::215:5dff:fea9:6bde[0m/64 
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip route[27mip route
+[?2004ldefault via [1;35m172.20.144.1 [0mdev [1;36meth0 [0mproto kernel onlink 
+[1;35m172.20.144.0/20 [0mdev [1;36meth0 [0mproto kernel scope link src [1;35m172.20.149.160 [0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo hostnamectl set-hostname agriconnect-app[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo hostnamectl set-hostname agriconnect-app
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mhostname[27mhostname
+[?2004lagriconnect-app
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mread -r -p 'Host-only interface name: ' IFACE[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cread -r -p 'Host-only interface name: ' IFACE
+[?2004lHost-only interface name: inter1
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mip link show "$IFACE"[27mip link show "$IFACE"
+[?2004lDevice "inter1" does not exist.
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF[27m
+[7mnetwork:[27m
+[7m  version: 2[27m
+[7m  ethernets:[27m
+[7m    ${IFACE}:[27m
+[7m      dhcp4: false[27m
+[7m      addresses:[27m
+[7m        - 192.168.56.10/24[27m
+[7mEOF[27m[A[A[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF
+network:
+  version: 2
+  ethernets:
+    ${IFACE}:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24
+EOF
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF[27m
+[7mnetwork:[27m
+[7m  version: 2[27m
+[7m  ethernets:[27m
+[7m    ${IFACE}:[27m
+[7m      dhcp4: false[27m
+[7m      addresses:[27m
+[7m        - 192.168.56.10/24[27m
+[7mEOF[27m[A[A[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF
+network:
+  version: 2
+  ethernets:
+    ${IFACE}:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24
+EOF
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF[27m
+[7mnetwork:[27m
+[7m  version: 2[27m
+[7m  ethernets:[27m
+[7m    ${IFACE}:[27m
+[7m      dhcp4: false[27m
+[7m      addresses:[27m
+[7m        - 192.168.56.10/24[27m
+[7mEOF[27m[A[A[A[A[A[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo tee /etc/netplan/90-agriconnect-host-only.yaml >/dev/null <<EOF
+network:
+  version: 2
+  ethernets:
+    ${IFACE}:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24
+EOF[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7msudo netplan generate[27m
+[7msudo netplan try[27m
+[7mip -brief address[27m
+[7mip route[27m[A[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo netplan generate
+sudo netplan try
+ip -brief address
+ip route
+[?2004l[0;1;38:5:185msystemd-networkd is not running, output might be incomplete.[0m
+[0;1;31mFailed to reload network settings: Unit dbus-org.freedesktop.network1.service not found.[0m
+Falling back to a hard restart of systemd-networkd.service
+Do you want to keep these settings?
+
+
+Press ENTER before the timeout to accept the new configuration
+
+
+Changes will revert in 120 secondsChanges will revert in 119 secondsChanges will revert in 118 secondsChanges will revert in 117 secondsChanges will revert in 116 secondsChanges will revert in 115 seconds
+Configuration accepted.
+[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;35m10.255.255.254[0m/32 [1;94m::1[0m/128 
+[1;36meth0             [0m[1;32mUP             [0m[1;35m172.20.149.160[0m/20 [1;94mfe80::215:5dff:fea9:6bde[0m/64 
+default via [1;35m172.20.144.1 [0mdev [1;36meth0 [0mproto kernel onlink 
+[1;35m172.20.144.0/20 [0mdev [1;36meth0 [0mproto kernel scope link src [1;35m172.20.149.160 [0m
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo ufw status verbose[27m
+[7msudo ufw default deny incoming[27m
+[7msudo ufw default allow outgoing[27m[A[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo ufw status verbose
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+[?2004lStatus: inactive
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo ufw allow from 192.168.56.20 to any port 22 proto tcp[27m
+[7msudo ufw allow from 192.168.56.20 to any port 8080 proto tcp[27m[Asudo ufw allow from 192.168.56.20 to any port 22 proto tcp
+sudo ufw allow from 192.168.56.20 to any port 8080 proto tcp
+[?2004lRules updated
+Rules updated
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo ufw --force enable[27m
+[7msudo ufw status numbered[27m[A]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ sudo ufw --force enable
+sudo ufw status numbered
+[?2004lFirewall is active and enabled on system startup
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.168.56.20             
+[ 2] 8080/tcp                   ALLOW IN    192.168.56.20             
+
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl is-active agriconnect.service[27m
+[7mss -ltn | grep -E 'State|:8080([[:space:]]|$)'[27m[Asudo systemctl is-active agriconnect.service
+ss -ltn | grep -E 'State|:8080([[:space:]]|$)'
+[?2004lactivating
+[01;31m[KState[m[K  Recv-Q Send-Q  Local Address:Port  Peer Address:Port
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7msudo systemctl is-active agriconnect.service[27m
+[7mss -ltn | grep -E 'State|:8080([[:space:]]|$)'[27m[Asudo systemctl is-active agriconnect.service
+ss -ltn | grep -E 'State|:8080([[:space:]]|$)'[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mcurl -i http://127.0.0.1:8080/health[27mcurl -i http://127.0.0.1:8080/health
+[?2004lcurl: (7) Failed to connect to 127.0.0.1 port 8080 after 4 ms: Could not connect to server
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mping -c 3 192.168.56.10[27mping -c 3 192.168.56.10
+[?2004lPING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
+
+--- 192.168.56.10 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2040ms
+
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnc -vz 192.168.56.10 22[27mnc -vz 192.168.56.10 22
+[?2004l^C
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnc -vz 192.168.56.10 8080[27mnc -vz 192.168.56.10 8080
+[?2004l^C
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mcurl -i http://192.168.56.10:8080/health[27mcurl -i http://192.168.56.10:8080/health
+[?2004l^C
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit status --short --branch[27mgit status --short --branch
+[?2004lfatal: not a git repository (or any of the parent directories): .git
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ gui[K[Kit glo[K[K[K--[K[Kconfig --gola[K[K[Klobal --list
+[?2004l[?1h=user.name=umutahizapromesse[m
+user.email=umutahizapromesse@gmail.com[m
+[K[?1l>[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ git init 
+[?2004l[33mhint: Using 'master' as the name for the initial branch. This default branch name[m
+[33mhint: will change to "main" in Git 3.0. To configure the initial branch name[m
+[33mhint: to use in all of your new repositories, which will suppress this warning,[m
+[33mhint: call:[m
+[33mhint:[m
+[33mhint: 	git config --global init.defaultBranch <name>[m
+[33mhint:[m
+[33mhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and[m
+[33mhint: 'development'. The just-created branch can be renamed via this command:[m
+[33mhint:[m
+[33mhint: 	git branch -m <name>[m
+[33mhint:[m
+[33mhint: Disable this message with "git config set advice.defaultBranchName false"[m
+Initialized empty Git repository in /home/promesse/agriconnect/.git/
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit branch -m main[27mgit branch -m main
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ git status
+[?2004lOn branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31m.dockerignore[m
+	[31m.dockerignore:Zone.Identifier[m
+	[31m.gitignore[m
+	[31m.gitignore:Zone.Identifier[m
+	[31mDockerfile[m
+	[31mMakefile[m
+	[31mMakefile:Zone.Identifier[m
+	[31mREADME.md[m
+	[31mREADME.md:Zone.Identifier[m
+	[31mapp.py[m
+	[31mdeploy/[m
+	[31mdocs/[m
+	[31mevidence/[m
+	[31mk8s/[m
+	[31mnetwork/[m
+	[31mrequirements.txt[m
+	[31mrequirements.txt:Zone.Identifier[m
+	[31mscripts/[m
+	[31mstatic/[m
+	[31mtemplates/[m
+	[31mtests/[m
+
+nothing added to commit but untracked files present (use "git add" to track)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit branch -avv[27mgit branch -avv
+[?2004l[?1h=[K[?1l>[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit log --oneline --graph --all[27mgit log --oneline --graph --all
+[?2004l[?1h=[K[?1l>[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit remote -v[27mgit remote -v
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ git remote add origin [7mhttps://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT[27mhttps://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT.git
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ git[K[K[Kgit remote add origin https://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT.git[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C-v[K
+[?2004lorigin	https://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT.git (fetch)
+origin	https://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT.git (push)
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit check-ignore -v docs/report.md k8s/namespace.yaml evidence/[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit check-ignore -v docs/report.md k8s/namespace.yaml evidence/
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mBRANCH="feature/devops-evidence-$(date +%Y%m%d)"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CBRANCH="feature/devops-evidence-$(date +%Y%m%d)"
+[?2004l[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mgit switch -c "$BRANCH"[27mgit switch -c "$BRANCH"
+[?2004lSwitched to a new branch 'feature/devops-evidence-20261205'
+[?2004h]0;promesse@DESKTOP-6F79AK4: ~/agriconnect[01;32mpromesse@DESKTOP-6F79AK4[00m:[01;34m~/agriconnect[00m$ [7mnano docs/report.md[27mnano docs/report.md
+[?2004l[?2004h[?1049h[22;0;0t[1;32r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[30;66H(B[0;7m[ Reading... ](B[m[30;64H(B[0;7m[ Read 368 lines ](B[m[H(B[0;7m  GNU nano 8.7.1                                                    docs/report.md                                                              [1;143H(B[m[31d(B[0;7m^G(B[m Help[31;17H(B[0;7m^O(B[m Write Out    (B[0;7m^F(B[m Where Is     (B[0;7m^K(B[m Cut[31;65H(B[0;7m^T(B[m Execute[81G(B[0;7m^C(B[m Location     (B[0;7mM-U(B[m Undo[31;113H(B[0;7mM-A(B[m Set Mark    (B[0;7mM-](B[m To Bracket[32d(B[0;7m^X(B[m Exit[32;17H(B[0;7m^R(B[m Read File    (B[0;7m^\(B[m Replace[49G(B[0;7m^U(B[m Paste[32;65H(B[0;7m^J(B[m Justify[81G(B[0;7m^/(B[m Go To Line   (B[0;7mM-E(B[m Redo[32;113H(B[0;7mM-6(B[m Copy[32;129H(B[0;7m^B(B[m Where Was[2d(B[0;1m[33m# DevOps Engineering Project Report[4d## Student information[6d[39m(B[m| Field | Details |[7d|---|---|[8d| Student name | UMUTAHIZA Adeline Promesse |[9d| Registration number | 26RP00322 |[10d| Examination title | DevOps Continuous Assessment Test 1 (CAT 1): Practical DevOps Project |[11d| Submission date | 4 December 2026 |[12d| Git repository URL | (B[0;1m[36m`https://github.com/umutahizapromesse/UMUTAHIZA_PROMESSE_CAT_PRACTICAL_REPOSITORY`[39m(B[m (the URL in my earlier report; I have(B[0;7m>[13;1H(B[m| Project | AgriConnect Rwanda |[14d| Actual development host | (B[0;1m[36m`promesse@DESKTOP-6F79AK4`[39m(B[m, Ubuntu userland on WSL2; (B[0;1m[36m`eth0`[39m(B[m address observed as (B[0;1m[36m`172.20.149.160/20`[39m(B[m |[16d[35m> (B[0;1m[32m**Evidence status:**(B[0m[35m This report records verified work and distinguishes it from planned, not-yet-run VM/Kubernetes steps. I have not fabrica[39m(B[0;7m>[18;1H(B[0;1m[33m## Executive summary[20d[39m(B[mI designed AgriConnect Rwanda for a fictional marketplace that links farmer cooperatives with institutional buyers and transport distributors. (B[0;7m>[22;1H(B[mI ran ten automated API tests in a Docker test image; all passed. I built and started the runtime image, verified health/search/order/authentic(B[0;7m>[24;1H(B[mI did (B[0;1m[32m**not**[39m(B[m configure a static address on WSL or run the privileged host-account setup script. This host has no configured Kubernetes context(B[0;7m>[26;1H(B[0;1m[33m## Scenario description[28d[39m(B[mI created AgriConnect Rwanda Ltd as a fictional digital marketplace operator serving farmers, cooperatives, buyers, distributors, and a small o(B[0;7m>[2;1H(B[m[?12l[?25h[?25l[31;17H            (B[0;7mM-D(B[m DOS Format[14X[31;57H(B[0;7mM-A(B[m Append        [81G    (B[0;7mM-B(
