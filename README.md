@@ -74,5 +74,5 @@ See [`docs/evidence-commands.md`](docs/evidence-commands.md) for numbered screen
 
 ## Git and publishing
 
-This directory is a separate local Git repository. The existing CAT 1 report lists `https://github.com/umutahizapromesse/UMUTAHIZA_PROMESSE_CAT_PRACTICAL_REPOSITORY`; no remote push has been performed. Before submission, confirm the required repository is accessible, add this project to that repository (or configure an authorized remote), push the final branch, and update the report link if needed. Never commit generated keys, screenshots containing secrets, or local evidence logs.
+This directory is a separate local Git repository. The existing CAT 1 report lists `https://github.com/umutahizapromesse/Agriconnect_26RP00322_CAT`; no remote push has been performed. Before submission, confirm the required repository is accessible, add this project to that repository (or configure an authorized remote), push the final branch, and update the report link if needed. Never commit generated keys, screenshots containing secrets, or local evidence logs.
 
