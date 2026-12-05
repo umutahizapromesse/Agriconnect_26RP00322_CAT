@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <div class="shell banner-inner">
+    <div><span class="eyebrow">YOUR AGRICONNECT</span><h1>Welcome, {{ g.user['name'] }}.</h1><p>Your community account, all in one place.</p></div>
+    <span class="role-badge">{{ "Buyer" if g.user['role'] == "buyer" else "Farmer / cooperative" }}</span>
+  </div>
+</section>
+<section class="shell account-section">
+  <div class="account-grid">
+    <aside class="profile-card">
+      <span class="profile-avatar">{{ g.user['name'][0]|upper }}</span>
+      <h2>{{ g.user['name'] }}</h2>
+      <p>{{ g.user['email'] }}</p>
+      <span class="role-badge">{{ "Buyer" if g.user['role'] == "buyer" else "Farmer / cooperative" }}</span>
+      {% if g.user['role'] == 'farmer' %}<a class="button button-dark button-full profile-action" href="{{ url_for('farmer_inventory') }}">Manage my listings</a>{% else %}<a class="button button-dark button-full profile-action" href="{{ url_for('home') }}">Explore produce</a>{% endif %}
+    </aside>
+    <div class="orders-panel">
+      <div class="panel-heading"><div><span class="eyebrow eyebrow-dark">YOUR ACTIVITY</span><h2>Order history</h2></div><span class="count-badge">{{ orders|length }} order{{ '' if orders|length == 1 else 's' }}</span></div>
+      {% if orders %}
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Produce</th><th>Quantity</th><th>Total</th><th>Status</th></tr></thead><tbody>
+          {% for order in orders %}
+            <tr><td><strong>{{ order['public_id'] }}</strong><small>{{ order['created_at'][:10] }}</small></td><td>{{ order['product_name'] }}<small>{{ order['cooperative'] }}</small></td><td>{{ order['quantity'] }} {{ order['unit'] }}</td><td>{{ "{:,}".format(order['total_rwf']) }} RWF</td><td><span class="status-pill">{{ order['status']|capitalize }}</span></td></tr>
+          {% endfor %}
+        </tbody></table></div>
+      {% else %}
+        <div class="empty-state empty-orders"><span aria-hidden="true">✳</span><h3>Your next order starts here</h3><p>Find something fresh from a local farmer and it will appear here.</p><a href="{{ url_for('home') }}" class="button button-dark button-small">Browse produce</a></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

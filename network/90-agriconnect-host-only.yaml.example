@@ -1,0 +1,7 @@
+network:
+  version: 2
+  ethernets:
+    REPLACE_WITH_HOST_ONLY_INTERFACE:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24

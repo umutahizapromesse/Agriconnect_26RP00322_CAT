@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.local-api-key
+evidence/
+*.pdf
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+docs/
+k8s/

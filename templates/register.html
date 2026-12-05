@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Create your account{% endblock %}
+{% block content %}
+<section class="auth-section shell">
+  <div class="auth-aside">
+    <span class="eyebrow">A BETTER WAY TO GROW</span>
+    <h1>Good things<br>grow <span>together.</span></h1>
+    <p>Join a community connecting Rwanda's farmers and buyers through fresh, fair local trade.</p>
+    <div class="auth-points"><span>✳ Direct connection to local cooperatives</span><span>✳ Fresh, traceable produce</span><span>✳ More opportunity for every harvest</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-heading"><span class="eyebrow eyebrow-dark">GET STARTED</span><h2>Create your account</h2><p>It only takes a minute to get growing.</p></div>
+    <form method="post" action="{{ url_for('register') }}" class="form-stack">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Aline Mukamana" value="{{ request.form.get('name', '') }}" required>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" value="{{ request.form.get('email', '') }}" required>
+      <label for="role">I want to</label>
+      <select id="role" name="role" required>
+        <option value="buyer" {% if request.form.get('role', request.args.get('role', 'buyer')) == 'buyer' %}selected{% endif %}>Buy fresh produce</option>
+        <option value="farmer" {% if request.form.get('role', request.args.get('role', 'buyer')) == 'farmer' %}selected{% endif %}>Sell as a farmer or cooperative</option>
+      </select>
+      <label for="password">Password <span class="label-note">At least 10 characters</span></label>
+      <input id="password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+      <label for="confirm-password">Confirm password</label>
+      <input id="confirm-password" name="confirm_password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+      <button class="button button-dark button-full" type="submit">Create account <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already part of the community? <a href="{{ url_for('login') }}">Sign in</a></p>
+    <p class="privacy-note">Your password is securely hashed and never stored as plain text.</p>
+  </div>
+</section>
+{% endblock %}

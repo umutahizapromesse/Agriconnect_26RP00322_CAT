@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-section auth-section-login shell">
+  <div class="auth-aside">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Your market.<br>Your <span>community.</span></h1>
+    <p>Sign in to discover what's fresh, manage your produce, and keep track of your orders.</p>
+    <div class="auth-points"><span>✳ Picked with care</span><span>✳ Priced fairly</span><span>✳ Grown right here</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-heading"><span class="eyebrow eyebrow-dark">GOOD TO SEE YOU</span><h2>Welcome back</h2><p>Sign in to your AgriConnect account.</p></div>
+    <form method="post" action="{{ url_for('login') }}" class="form-stack">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" value="{{ request.form.get('email', '') }}" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required>
+      <button class="button button-dark button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">New to AgriConnect? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

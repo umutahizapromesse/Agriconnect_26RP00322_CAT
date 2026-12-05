@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Farm fresh, fairly traded{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> From Rwanda's farms to your table</span>
+      <h1>Good food.<br><span>Good for everyone.</span></h1>
+      <p>Discover fresh produce from local cooperatives. Buy with confidence and help Rwandan growers thrive.</p>
+      <a class="button button-amber" href="#marketplace">Explore the harvest <span aria-hidden="true">↓</span></a>
+      <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span> Locally grown · Community powered</div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of fresh local produce" role="img">
+      <div class="sun-disc"></div>
+      <div class="art-label"><span>FRESH FROM THE HILLS</span><strong>Umusaruro mwiza.</strong><small>Good harvest, good community.</small></div>
+      <div class="produce-bowl"><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span><span class="produce produce-potato"></span><span class="produce produce-avocado"></span><span class="produce produce-beans"></span></div>
+      <div class="art-stamp"><span>100%</span><small>LOCAL</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="market-section shell" id="marketplace">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow eyebrow-dark">THE MARKETPLACE</span>
+      <h2>Today's harvest</h2>
+      <p>Fresh picks from farmers and cooperatives across Rwanda.</p>
+    </div>
+    <form class="search-form" method="get" action="{{ url_for('home') }}" role="search">
+      <label class="sr-only" for="produce-search">Search produce or cooperative</label>
+      <span aria-hidden="true">⌕</span>
+      <input id="produce-search" type="search" name="q" value="{{ search }}" placeholder="Search produce or cooperative">
+      <button class="button button-dark button-small" type="submit">Search</button>
+    </form>
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="product-card">
+          <div class="product-art product-art-{{ loop.index0 % 3 }}">
+            <span class="product-orbit"></span>
+            <span class="product-emoji" aria-hidden="true">{{ product['emoji'] }}</span>
+            <span class="available-pill"><span></span> In season</span>
+          </div>
+          <div class="product-content">
+            <div class="product-title-row"><h3>{{ product['name'] }}</h3><span class="stock-count">{{ product['stock'] }} {{ product['unit'] }} left</span></div>
+            <p class="cooperative"><span aria-hidden="true">⌖</span> {{ product['cooperative'] }}</p>
+            <div class="product-buy-row">
+              <p class="price">{{ "{:,}".format(product['price_rwf']) }} <small>RWF / {{ product['unit'] }}</small></p>
+              {% if g.user and g.user['role'] == 'buyer' %}
+                <form method="post" action="{{ url_for('web_create_order') }}" class="buy-form">
+                  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="product_id" value="{{ product['id'] }}">
+                  <label class="sr-only" for="quantity-{{ product['id'] }}">Quantity in {{ product['unit'] }}</label>
+                  <input id="quantity-{{ product['id'] }}" type="number" name="quantity" min="1" max="{{ product['stock'] }}" value="1" required>
+                  <button class="button button-dark button-small" type="submit">Order</button>
+                </form>
+              {% elif not g.user %}
+                <a class="button button-dark button-small" href="{{ url_for('login') }}">Sign in to order</a>
+              {% else %}
+                <span class="seller-own-label">Your community</span>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span aria-hidden="true">⌕</span><h3>No matching produce yet</h3><p>Try a different search, or clear the search to see the full harvest.</p><a href="{{ url_for('home') }}" class="text-link">Show all produce →</a></div>
+  {% endif %}
+</section>
+
+<section class="join-band">
+  <div class="shell join-inner">
+    <div><span class="eyebrow">GROW WITH US</span><h2>Every harvest has a story.</h2><p>Bring your produce to more people and build a stronger local food community.</p></div>
+    <a class="button button-amber" href="{{ url_for('register', role='farmer') }}">Join as a farmer <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

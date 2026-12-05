@@ -1,0 +1,132 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agriconnect
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agriconnect-config
+  namespace: agriconnect
+data:
+  PORT: "8080"
+  APP_ENV: "production"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agriconnect-data
+  namespace: agriconnect
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agriconnect-api
+  namespace: agriconnect
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agriconnect-api
+  template:
+    metadata:
+      labels:
+        app: agriconnect-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: agriconnect-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: agriconnect-config
+          env:
+            - name: AGRI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: agriconnect-api-secret
+                  key: api-key
+            - name: AGRI_SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: agriconnect-api-secret
+                  key: session-secret
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: database
+              mountPath: /data
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Mi
+        - name: database
+          persistentVolumeClaim:
+            claimName: agriconnect-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agriconnect-api
+  namespace: agriconnect
+spec:
+  type: ClusterIP
+  selector:
+    app: agriconnect-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

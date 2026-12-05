@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Add produce{% endblock %}
+{% block content %}
+<section class="form-page shell">
+  <a class="back-link" href="{{ url_for('farmer_inventory') }}">← Back to my listings</a>
+  <div class="auth-card product-form-card">
+    <div class="auth-card-heading"><span class="eyebrow eyebrow-dark">FARMER STUDIO</span><h2>List your produce</h2><p>Share what's fresh with buyers across Rwanda.</p></div>
+    <form method="post" action="{{ url_for('farmer_product_new') }}" class="form-stack">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label for="name">Produce name</label><input id="name" name="name" type="text" maxlength="100" placeholder="e.g. Sweet potatoes" required>
+      <label for="cooperative">Farm or cooperative</label><input id="cooperative" name="cooperative" type="text" maxlength="120" value="{{ g.user['name'] }}" required>
+      <div class="form-two-col"><div><label for="unit">Sold by</label><select id="unit" name="unit" required><option value="kg">Kilogram (kg)</option><option value="crate">Crate</option><option value="bunch">Bunch</option><option value="box">Box</option><option value="piece">Piece</option></select></div><div><label for="price">Price per unit (RWF)</label><input id="price" name="price_rwf" type="number" min="1" max="100000000" required></div></div>
+      <label for="stock">Available quantity</label><input id="stock" name="stock" type="number" min="0" max="1000000000" required>
+      <button class="button button-dark button-full" type="submit">Publish listing <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

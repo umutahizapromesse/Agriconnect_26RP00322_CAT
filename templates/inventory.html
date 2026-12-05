@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My listings{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <div class="shell banner-inner">
+    <div><span class="eyebrow">FARMER STUDIO</span><h1>Your produce, your marketplace.</h1><p>Keep your listings fresh and your stock up to date.</p></div>
+    <a class="button button-amber" href="{{ url_for('farmer_product_new') }}">+ Add a listing</a>
+  </div>
+</section>
+<section class="shell inventory-section">
+  <div class="panel-heading"><div><span class="eyebrow eyebrow-dark">YOUR CATALOG</span><h2>Produce listings</h2></div><span class="count-badge">{{ products|length }} listing{{ '' if products|length == 1 else 's' }}</span></div>
+  {% if products %}
+    <div class="inventory-list">
+      {% for product in products %}
+        <article class="inventory-row">
+          <div class="inventory-product-icon" aria-hidden="true">{% if 'potato' in product['name']|lower %}🥔{% elif 'bean' in product['name']|lower %}🫘{% elif 'avocado' in product['name']|lower %}🥑{% else %}🌿{% endif %}</div>
+          <div class="inventory-product"><h3>{{ product['name'] }}</h3><p>{{ product['cooperative'] }} · {{ product['id'] }}</p></div>
+          <form method="post" action="{{ url_for('farmer_product_update', product_id=product['id']) }}" class="inventory-edit">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <label>Price (RWF)<input type="number" name="price_rwf" min="1" max="100000000" value="{{ product['price_rwf'] }}" required></label>
+            <label>Available ({{ product['unit'] }})<input type="number" name="stock" min="0" max="1000000000" value="{{ product['stock'] }}" required></label>
+            <button class="button button-dark button-small" type="submit">Save changes</button>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span aria-hidden="true">✳</span><h3>Your first listing is ready to grow</h3><p>Add a produce listing so local buyers can find your harvest.</p><a href="{{ url_for('farmer_product_new') }}" class="button button-dark button-small">Add your first listing</a></div>
+  {% endif %}
+</section>
+{% endblock %}

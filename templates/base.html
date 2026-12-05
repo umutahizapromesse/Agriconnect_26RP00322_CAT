@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263d">
+  <title>{% block title %}AgriConnect{% endblock %} · AgriConnect Rwanda</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Agri<span class="brand-accent">Connect</span><small>RWANDA</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}">Marketplace</a>
+        {% if g.user %}
+          <a href="{{ url_for('account') }}">My account</a>
+          {% if g.user['role'] == 'farmer' %}
+            <a href="{{ url_for('farmer_inventory') }}">My listings</a>
+          {% endif %}
+          <details class="nav-menu">
+            <summary>Settings <span aria-hidden="true">⌄</span></summary>
+            <div class="nav-dropdown">
+              <a href="{{ url_for('settings') }}">Profile &amp; security</a>
+              <a href="{{ url_for('account') }}">Account activity</a>
+              {% if g.user['role'] == 'farmer' %}
+                <a href="{{ url_for('farmer_inventory') }}">Manage listings</a>
+              {% endif %}
+            </div>
+          </details>
+          <span class="nav-greeting">Hi, {{ g.user['name'].split()[0] }}</span>
+          <form method="post" action="{{ url_for('logout') }}" class="nav-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button class="button button-quiet button-small" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Sign in</a>
+          <a class="button button-small" href="{{ url_for('register') }}">Join AgriConnect</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="shell flash-stack" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand brand-footer" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Agri<span class="brand-accent">Connect</span><small>RWANDA</small></span>
+      </a>
+      <p>Growing opportunity, one harvest at a time.</p>
+      <span>© 2026 AgriConnect Rwanda</span>
+    </div>
+  </footer>
+</body>
+</html>
