@@ -76,13 +76,3 @@ See [`docs/evidence-commands.md`](docs/evidence-commands.md) for numbered screen
 
 This directory is a separate local Git repository. The existing CAT 1 report lists `https://github.com/umutahizapromesse/UMUTAHIZA_PROMESSE_CAT_PRACTICAL_REPOSITORY`; no remote push has been performed. Before submission, confirm the required repository is accessible, add this project to that repository (or configure an authorized remote), push the final branch, and update the report link if needed. Never commit generated keys, screenshots containing secrets, or local evidence logs.
 
-## Report export
-
-The report Markdown is `docs/report.md`. After adding the genuine screenshots under `evidence/`, render and open the print-ready HTML:
-
-```bash
-python3 scripts/render-report.py
-explorer.exe "$(wslpath -w docs/report.html)"
-```
-
-In the browser, use **Print → Save as PDF**, enable background graphics, and save the final file as `26RP00322_CAT1.pdf`. Re-render after each screenshot is added; the HTML marks missing screenshots as pending instead of inventing images.
